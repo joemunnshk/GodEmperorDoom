@@ -384,7 +384,7 @@
         "height": 1044
       }
     ],
-    "heroclix": true
+    "text": true
   },
   {
     "id": "funko-591",
@@ -653,7 +653,7 @@
         "alt": "Sparkling Flair card of God Emperor Doom in a pale hood and cloak at sunset",
         "width": 1132,
         "height": 800,
-        "upright": "flair-cf6-upright.jpg"
+        "rotate": true
       },
       {
         "file": "flair-cf6-back.jpg",

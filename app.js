@@ -46,7 +46,7 @@ function photo(p, lazy) {
   return img;
 }
 
-// A landscape card hangs on its side to fill the frame. This turns the frame so it reads the right way up.
+// A landscape card hangs the right way up. This turns it on its side, to match the portrait cards.
 function rotateButton(item, frame) {
   const b = el('button', { type: 'button', className: 'rotate' });
   b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 1.8v3h-3"/></svg>Rotate';
@@ -59,8 +59,7 @@ function rotateButton(item, frame) {
 function work(item) {
   const open = () => openViewer(item);
   const [first] = item.photos;
-  const front = first.upright ? { ...first, file: first.upright, width: first.height, height: first.width } : first;
-  const frame = el('button', { type: 'button', className: 'frame', onclick: open }, photo(front, true));
+  const frame = el('button', { type: 'button', className: 'frame', onclick: open }, photo(first, true));
   frame.setAttribute('aria-label', `View ${item.name}`);
   const moreText = item.ebay ? 'Details and where to buy' : 'Details';
   const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: moreText });
@@ -72,7 +71,7 @@ function work(item) {
       el('p', { className: 'by', textContent: byline(item) }),
       el('p', { className: 'by', textContent: kinds(item) }),
       el('p', { className: 'note', textContent: item.note }),
-      el('div', { className: 'actions' }, more, first.upright && rotateButton(item, frame))));
+      el('div', { className: 'actions' }, more, first.rotate && rotateButton(item, frame))));
 }
 
 function wall(pieces) {
@@ -110,7 +109,7 @@ function openFromHash() {
 // What the checkboxes under each category leave on the wall.
 const KEEP = {
   comics: (i) => (!$('standards').checked || i.standard) && (!$('variants').checked || i.variant),
-  cards: (i) => !($('no-duplicates').checked && i.duplicate) && !($('no-heroclix').checked && i.heroclix) && ($('sketches').checked || !i.sketch),
+  cards: (i) => !($('no-duplicates').checked && i.duplicate) && !($('no-text').checked && i.text) && ($('sketches').checked || !i.sketch),
 };
 
 function render() {
@@ -157,7 +156,7 @@ $('foot-disclosure').textContent = EBAY_DISCLOSURE;
 for (const [id, other] of [['standards', 'variants'], ['variants', 'standards']]) {
   $(id).addEventListener('change', () => { if ($(id).checked) $(other).checked = false; render(); });
 }
-for (const id of ['no-duplicates', 'no-heroclix', 'sketches']) $(id).addEventListener('change', render);
+for (const id of ['no-duplicates', 'no-text', 'sketches']) $(id).addEventListener('change', render);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 $('viewer-close').addEventListener('click', () => $('viewer').close());

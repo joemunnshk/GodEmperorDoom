@@ -20,13 +20,13 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
 | `standard` | `true` on a standard comic cover, for the "Standard covers only" box |
 | `duplicate` | `true` on a card that repeats another card's picture. Hidden on Cards until "Hide duplicates" is unticked |
-| `heroclix` | `true` on a HeroClix card. Hidden on Cards until "Hide HeroClix" is unticked |
+| `text` | `true` on a card that is mostly words, such as the HeroClix character card. Hidden on Cards until "Hide text cards" is unticked |
 | `rarity` | Optional, such as `Super rare`. Shown next to the category |
 | `name`, `detail` | Title and one line about it |
 | `note` | A sentence or two about the piece and how he looks in it |
 | `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
 | `credit` | Photo credit |
-| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `upright`: a copy of the photo turned a quarter turn anticlockwise. That copy hangs on the wall, with a Rotate button |
+| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `rotate`: `true` for a Rotate button that turns it on its side |
 
 Items hang two to a row, on one wall per release year, taken from the first four digits of `year`. Crop photos to the item, since each one is framed.
 The gallery opens on Cards (`HOME` in `app.js`). `?category=all` shows everything, and `?category=comics` and so on open the others.
