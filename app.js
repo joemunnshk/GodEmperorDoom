@@ -185,9 +185,12 @@ window.addEventListener('keydown', (e) => {
   typed = (typed + e.key.toLowerCase()).slice(-4);
   if (typed !== 'doom' || eggTimer) return;
   typed = '';
+  const crumbles = window.canCrumble?.();
+  $('egg').style.setProperty('--egg-time', crumbles ? '5.6s' : '4s');
   $('egg').showPopover();
-  window.smokeBehind?.($('egg'), { from: 0.45, speed: 1.15 });
-  eggTimer = setTimeout(() => { $('egg').hidePopover(); eggTimer = 0; }, 4000);
+  window.smokeBehind?.($('egg'), { from: 0.45, speed: crumbles ? 0.88 : 1.15 });
+  if (crumbles) setTimeout(() => window.crumble($('egg'), document.querySelector('.egg-word')), 2300);
+  eggTimer = setTimeout(() => { $('egg').hidePopover(); $('egg').classList.remove('crumbling'); eggTimer = 0; }, crumbles ? 5600 : 4000);
 });
 
 // Light moves across the gold leaf with the pointer.
