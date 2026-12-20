@@ -17,7 +17,7 @@ precision highp float;
 uniform vec2 size;      // the entrance, in CSS pixels
 uniform float density;  // canvas pixels per CSS pixel
 uniform vec2 hand, eyeA, eyeB;
-uniform float card, t, front, slab, slabRatio;
+uniform float card, t, front, slab, slabRatio, thick, heat;
 uniform sampler2D marble;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -76,15 +76,17 @@ void main() {
     float a = smoke * 0.88 * foot;
     colour = colour * (1.0 - a) + smokeColour * a; alpha = alpha + a * (1.0 - alpha);
   } else {
-    float a = smoke * foot * 0.5 * smoothstep(0.12, 0.8, r + 0.25 * body);
+    float a = smoke * foot * thick * smoothstep(0.12, 0.8, r + 0.25 * body);
     colour = smokeColour * a; alpha = a;
 
     // White heat in the palm, with light spilling off it.
     float flicker = 0.93 + 0.07 * noise(vec2(t * 7.0, 3.0));
     float core = 0.95 * exp(-r * r * 900.0) + 0.5 * exp(-r * r * 110.0) + 0.42 * exp(-r * 5.2);
-    core *= gather * flicker;
-    float rays = pow(noise(vec2(atan(p.y, p.x) * 3.2, t * 0.35)), 3.0) * exp(-r * 1.9) * gather * smoothstep(0.02, 0.25, r);
+    core *= gather * flicker * heat;
+    float rays = pow(noise(vec2(atan(p.y, p.x) * 3.2, t * 0.35)), 3.0) * exp(-r * 1.9) * gather * smoothstep(0.02, 0.25, r) * heat;
     vec3 light = mix(emerald * 1.25, vec3(0.93, 1.0, 0.95), smoothstep(0.45, 1.35, core)) * core + emerald * rays * 0.7;
+
+    light += emerald * 0.3 * exp(-r * 1.1) * gather * (1.0 - heat); // with no palm in shot, the air itself glows
 
     float eyes = exp(-dot(px - eyeA, px - eyeA) / (card * card) * 2600.0) + exp(-dot(px - eyeB, px - eyeB) / (card * card) * 2600.0);
     light += mix(emerald, hot, 0.65) * eyes * gather;
@@ -134,7 +136,7 @@ void main() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, marble);
+    if (!front) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, marble);
     const at = (name) => gl.getUniformLocation(program, name);
     gl.uniform1f(at('front'), front);
     return {
@@ -158,7 +160,7 @@ void main() {
       size: [box.width, box.height],
       // Smoke is soft, so it is drawn small and scaled up. That keeps it smooth on slower machines.
       density: Math.min(1, Math.sqrt(700000 / (box.width * box.height))),
-      hand: at(HAND), eyeA: at(EYES[0]), eyeB: at(EYES[1]), card: card.width, slab, slabRatio: marble.naturalHeight / marble.naturalWidth,
+      hand: at(HAND), eyeA: at(EYES[0]), eyeB: at(EYES[1]), card: card.width, thick: 0.5, heat: 1, slab, slabRatio: marble.naturalHeight / marble.naturalWidth,
     };
   }
 
@@ -197,4 +199,32 @@ void main() {
     requestAnimationFrame(frame);
   }
   $('summon').addEventListener('click', cast);
+
+  // The same smoke for the dark screens: behind the last title of the opening, and behind the typed "doom".
+  // One canvas moves between them. `from` and `speed` pick the stretch of the cast that plays.
+  const veil = Object.assign(document.createElement('canvas'), { className: 'veil' });
+  veil.setAttribute('aria-hidden', 'true');
+  let veilLayer;
+  let playing = 0;
+  window.prepareSmoke = () => (veilLayer ??= layer(veil, 1) || false);
+  window.smokeBehind = (parent, { from, speed }) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.prepareSmoke()) return;
+    parent.prepend(veil);
+    const [w, h] = [veil.clientWidth, veil.clientHeight];
+    veilLayer.measure({
+      size: [w, h], density: Math.min(1, Math.sqrt(700000 / (w * h))), hand: [w / 2, h / 2], eyeA: [-9999, 0], eyeB: [-9999, 0],
+      card: Math.min(w * 0.45, h * 0.5), thick: 0.95, heat: 0.12, slab: 1, slabRatio: 1,
+    });
+    const run = ++playing;
+    let start;
+    const frame = (now) => {
+      start ??= now;
+      const t = from + ((now - start) / 1000) * speed;
+      if (run !== playing) return;
+      if (t >= CAST || !veil.clientWidth) { veilLayer.clear(); veil.remove(); return; }
+      veilLayer.draw(t);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
 })();

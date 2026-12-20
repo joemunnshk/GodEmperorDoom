@@ -186,6 +186,7 @@ window.addEventListener('keydown', (e) => {
   if (typed !== 'doom' || eggTimer) return;
   typed = '';
   $('egg').showPopover();
+  window.smokeBehind?.($('egg'), { from: 0.45, speed: 1.15 });
   eggTimer = setTimeout(() => { $('egg').hidePopover(); eggTimer = 0; }, 4000);
 });
 
@@ -250,6 +251,7 @@ function openDoors() {
 
 async function enter(withMusic) {
   $('doors-ask').hidden = true;
+  window.prepareSmoke?.();
   $('doors-cut').focus();
   if (withMusic) {
     // Cut to the music, but never keep anyone waiting on YouTube.
@@ -265,6 +267,8 @@ async function enter(withMusic) {
     $('doors-cut').replaceChildren(name.startsWith('shot')
       ? el('div', { className: `shot ${name}` })
       : el('p', { className: 'card', textContent: name }));
+    // His power wakes on the last title, just before the marble.
+    if (name === 'Doom') window.smokeBehind?.($('doors-cut'), { from: 0.6, speed: 1.6 });
     await wait(BEAT * 2);
   }
   openDoors();
