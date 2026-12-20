@@ -40,7 +40,7 @@ When you change `styles.css` or `app.js`, raise the `?v=` number in `index.html`
 
 ## The opening
 
-The site opens on black and asks for a click, because browsers block sound until a visitor clicks. Title cards then cut to the beat of "All Caps" by Madvillain, and the white gallery appears. The Skip button, the right arrow key, Escape or a click on the titles goes straight to the gallery. It shows once per visit, and is skipped for links to a single piece. The "Replay intro" button at the entrance brings it back. If YouTube does not load, everything carries on in silence. The gallery appears with the green magic already going (`castMagic`), unless the titles were skipped. Clicking the card in the entrance also starts the song if it is not already playing.
+The site opens on black and asks for a click, because browsers block sound until a visitor clicks. Title cards then cut to the beat of "All Caps" by Madvillain, and the white gallery appears. The Skip button, the right arrow key, Escape or a click on the titles goes straight to the gallery. It shows once per visit, and is skipped for links to a single piece. The "Replay intro" button, always on screen beside the music button, brings it back. If YouTube does not load, everything carries on in silence. The gallery appears with the green magic already going (`castMagic`), unless the titles were skipped. Clicking the card in the entrance also starts the song if it is not already playing.
 The song plays in YouTube's own player, which must stay visible under YouTube's rules. Do not host a copy of the song. `SONG`, `SONG_START` and `BEAT` in `app.js` set the video, the starting second and the timing.
 
 Typing "doom" on a keyboard sets off a short easter egg.

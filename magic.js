@@ -1,7 +1,7 @@
 // Click the card in the entrance: the gallery lights drop, light gathers in Doom's open hand,
 // emerald smoke rolls out, and the veins in the marble wake up green.
 (() => {
-  const HAND = [0.19, 0.31]; // where things sit in the photo, across and down
+  const HAND = [0.225, 0.324]; // where things sit in the photo, across and down
   const EYES = [[0.47, 0.295], [0.55, 0.298]];
   const CAST = 5.2; // seconds
   const $ = (id) => document.getElementById(id);

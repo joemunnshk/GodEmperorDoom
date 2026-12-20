@@ -140,7 +140,7 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .hang .frame.turned { rotate: -90deg; scale: 1.28; transform: none; box-shadow: inset 0 0 0 1px rgba(90, 58, 10, 0.35), inset -3px 0 9px rgba(40, 32, 60, 0.28), -2px 0 3px rgba(40, 32, 60, 0.28), -22px 0 38px -12px rgba(40, 32, 60, 0.42); }
 .empty { padding: 7rem 1.25rem; text-align: center; font-size: 1.1rem; }
 
-footer { display: grid; gap: 0.25rem; margin-top: clamp(6rem, 12vw, 10rem); padding: 4rem 1.25rem 3rem; text-align: center; font-size: 0.9rem; color: var(--ink); }
+footer { display: grid; gap: 0.25rem; margin-top: clamp(6rem, 12vw, 10rem); padding: 4rem 1.25rem calc(5rem + env(safe-area-inset-bottom)); text-align: center; font-size: 0.9rem; color: var(--ink); }
 
 /* Private view */
 dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--marble); background-attachment: local; color: var(--ink-soft); }
@@ -215,7 +215,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .screening iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; }
 .screening .label { width: min(100%, 620px); }
 .corner { position: fixed; right: clamp(1.5rem, 4vw, 4rem); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 2; display: flex; gap: 0.6rem; }
-.music.away { visibility: hidden; }
 .music { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #c48a28; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
 .music:hover { color: var(--gold-text); border-color: var(--gold-text); }
 

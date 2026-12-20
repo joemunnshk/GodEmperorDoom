@@ -325,7 +325,6 @@ $('replay').addEventListener('click', () => {
   shutDoors();
   ($('enter').hidden ? $('enter-quiet') : $('enter')).focus();
 });
-new IntersectionObserver(([{ isIntersecting }]) => $('replay').classList.toggle('away', !isIntersecting), { rootMargin: '-50% 0px 0px' }).observe($('entrance'));
 
 // Always ask for the newest list, so an update never shows half old and half new.
 fetch('data/items.json', { cache: 'no-cache' })
