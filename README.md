@@ -25,6 +25,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `upright`: a copy of the photo turned a quarter turn anticlockwise. That copy hangs on the wall, with a Rotate button |
 
 Items hang two to a row, on one wall per release year, taken from the first four digits of `year`. Crop photos to the item, since each one is framed.
+The gallery opens on Cards (`HOME` in `app.js`). `?category=all` shows everything, and `?category=comics` and so on open the others.
 Link to a piece with its id, as in `#anthology-90`.
 
 ## The look

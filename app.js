@@ -25,8 +25,10 @@ const el = (tag, props = {}, ...children) => {
 };
 
 let items = [];
+// The gallery opens on Cards. ?category=all shows everything.
+const HOME = 'cards';
 let category = new URLSearchParams(location.search).get('category');
-if (!LABEL[category]) category = 'all';
+if (category !== 'all' && !LABEL[category]) category = HOME;
 
 let shown = [];
 let current = 0;
@@ -130,7 +132,7 @@ function buildFilters() {
     b.dataset.key = key;
     b.addEventListener('click', () => {
       category = key;
-      history.replaceState(null, '', key === 'all' ? location.pathname : `?category=${key}`);
+      history.replaceState(null, '', key === HOME ? location.pathname : `?category=${key}`);
       render();
     });
     return b;
