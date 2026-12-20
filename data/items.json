@@ -830,17 +830,24 @@
       "cards"
     ],
     "name": "Marvel Anthology #90",
-    "detail": "Base card, dated 2025 and released about 30 January 2026. Sellers also list numbered versions.",
+    "detail": "Base card, dated 2025 and released about 30 January 2026. Also comes in foil versions, some of them numbered.",
     "note": "He reaches out from his throne. The back calls him the supreme ruler and god of Battleworld.",
     "ebay": "Panini Marvel Anthology 90 Secret Wars",
-    "credit": "freedom_collectables, eBay",
+    "credit": "Base card by freedom_collectables, eBay",
     "photos": [
       {
         "file": "anthology-90.jpg",
-        "caption": "Front",
+        "caption": "Front, base card",
         "alt": "Doom in white robes reaching forward, titled Secret Wars",
         "width": 864,
         "height": 1238
+      },
+      {
+        "file": "anthology-90-stardust.jpg",
+        "caption": "Stardust Holo version",
+        "alt": "Glittering foil version of Anthology card 90: Doom in white robes reaching forward",
+        "width": 650,
+        "height": 910
       },
       {
         "file": "anthology-90-back.jpg",
