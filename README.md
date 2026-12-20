@@ -46,3 +46,5 @@ The song plays in YouTube's own player, which must stay visible under YouTube's 
 Typing "doom" on a keyboard sets off a short easter egg.
 
 Figures all hang in a 3:4 frame. The whole photo shows on white by default. On a photo, `crop` (such as `74% 50%`) fills the frame instead, centred on that point, and `backdrop` changes the colour behind it.
+
+Clicking the card in the entrance casts green magic from his hand (`castMagic` in `app.js`). `HAND` and `EYES` are positions in that photo, so change them if the photo changes. With reduced motion on, only the green glow shows.

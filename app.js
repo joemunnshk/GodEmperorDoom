@@ -189,6 +189,102 @@ window.addEventListener('keydown', (e) => {
   eggTimer = setTimeout(() => { $('egg').hidePopover(); eggTimer = 0; }, 4000);
 });
 
+// Click the card in the entrance and Doom's magic leaves his open hand.
+const HAND = [0.19, 0.31]; // where things sit in the photo, across and down
+const EYES = [[0.47, 0.295], [0.55, 0.298]];
+const CAST = 1700; // milliseconds
+let casting = 0;
+
+function lightning(x1, y1, x2, y2) {
+  let points = [[x1, y1], [x2, y2]];
+  for (let sway = Math.hypot(x2 - x1, y2 - y1) * 0.16; sway > 3; sway /= 2) {
+    points = points.flatMap((p, i) => {
+      const q = points[i + 1];
+      return q ? [p, [(p[0] + q[0]) / 2 + (Math.random() - 0.5) * sway * 2, (p[1] + q[1]) / 2 + (Math.random() - 0.5) * sway * 2]] : [p];
+    });
+  }
+  return points;
+}
+
+function castMagic() {
+  const entrance = $('entrance');
+  entrance.classList.remove('cast');
+  void entrance.offsetWidth; // start the glow again on a second click
+  entrance.classList.add('cast');
+  cancelAnimationFrame(casting);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = $('magic');
+  const box = entrance.getBoundingClientRect();
+  const card = $('summon').querySelector('img').getBoundingClientRect();
+  const at = ([x, y]) => [card.left - box.left + card.width * x, card.top - box.top + card.height * y];
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = box.width * scale;
+  canvas.height = box.height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.lineCap = ctx.lineJoin = 'round';
+
+  const [hx, hy] = at(HAND);
+  const size = card.width;
+  const ends = Array.from({ length: 9 }, (_, i) => {
+    const angle = (i / 9) * Math.PI * 2 + Math.random() * 0.5;
+    return [hx + Math.cos(angle) * box.width * (0.3 + Math.random() * 0.3), hy + Math.sin(angle) * box.height * (0.3 + Math.random() * 0.25)];
+  });
+  const sparks = Array.from({ length: 130 }, () => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = size * (0.4 + Math.random() * 2.6);
+    return { vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 1.5 + Math.random() * 4, life: 0.5 + Math.random() * 0.5 };
+  });
+  const orb = (x, y, r, strength) => {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(226, 255, 232, ${strength})`);
+    g.addColorStop(0.25, `rgba(61, 214, 118, ${strength * 0.85})`);
+    g.addColorStop(1, 'rgba(14, 128, 62, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  };
+
+  let bolts = [];
+  let drawnAt = -Infinity;
+  const start = performance.now();
+  const frame = (now) => {
+    const t = Math.max(0, now - start);
+    const p = t / CAST;
+    ctx.clearRect(0, 0, box.width, box.height);
+    if (p >= 1) { entrance.classList.remove('cast'); return; }
+    const fade = p < 0.35 ? 1 : 1 - (p - 0.35) / 0.65;
+    const reach = Math.min(1, t / 220);
+    if (now - drawnAt > 110) { // the bolts writhe instead of holding still
+      bolts = ends.map(([x, y]) => lightning(hx, hy, x, y));
+      drawnAt = now;
+    }
+    // White marble hides light, so each bolt has a dark green edge around its bright core.
+    for (const [width, colour] of [[11, `rgba(16, 140, 66, ${0.22 * fade})`], [4.5, `rgba(10, 122, 54, ${0.85 * fade})`], [1.6, `rgba(190, 255, 208, ${fade})`]]) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = colour;
+      ctx.beginPath();
+      for (const bolt of bolts) bolt.slice(0, Math.ceil(bolt.length * reach)).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.stroke();
+    }
+    for (const s of sparks) {
+      const left = 1 - p / s.life;
+      if (left <= 0) continue;
+      const drift = (1 - Math.exp(-2.6 * (t / 1000))) / 2.6;
+      ctx.fillStyle = `rgba(22, 158, 76, ${left})`;
+      ctx.beginPath();
+      ctx.arc(hx + s.vx * drift, hy + s.vy * drift - 26 * p * p, s.r * (0.4 + left * 0.6), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    orb(hx, hy, size * 0.42 * (0.6 + 0.4 * reach), 0.95 * fade);
+    for (const eye of EYES) orb(...at(eye), size * 0.09, fade);
+    casting = requestAnimationFrame(frame);
+  };
+  casting = requestAnimationFrame(frame);
+}
+$('summon').addEventListener('click', castMagic);
+$('entrance').addEventListener('animationend', () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('entrance').classList.remove('cast'); });
+
 // Light moves across the gold leaf with the pointer.
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   $('entrance').addEventListener('pointermove', (e) =>

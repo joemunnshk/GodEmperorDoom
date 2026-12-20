@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 <script>
 // The dark opening shows once per visit, and never over a link to a single piece.
 if (!location.hash && !sessionStorage.getItem('entered')) document.documentElement.classList.add('doors-shut');
@@ -38,10 +38,11 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
   <p class="over foil" aria-hidden="true">God Emperor</p>
   <div class="spire">
     <span class="half left foil" aria-hidden="true">Do</span>
-    <a class="frame" href="#anthology-90"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></a>
+    <button type="button" class="frame" id="summon" aria-label="Release Doom’s magic"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></button>
     <span class="half right foil" aria-hidden="true">om</span>
   </div>
   <p class="intro">Collectibles of the white-robed Doom who ruled Battleworld in Secret Wars (2015).</p>
+  <canvas class="magic" id="magic" aria-hidden="true"></canvas>
 </header>
 <section class="screening" id="screening" aria-labelledby="screening-title" hidden>
   <div class="frame"><div id="player"></div></div>
@@ -86,6 +87,6 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
   <p class="egg-word" aria-label="Doom"><span class="foil">D</span><span class="foil">O</span><span class="foil">O</span><span class="foil">M</span></p>
   <p class="egg-line">All of Battleworld kneels.</p>
 </div>
-<script src="app.js?v=16" defer></script>
+<script src="app.js?v=17" defer></script>
 </body>
 </html>
