@@ -9,7 +9,7 @@
     "name": "Secret Wars #2",
     "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 13 May 2015.",
     "evidence": "Named in the story",
-    "note": "Widely listed as his first full appearance, though some sellers give that to #4. The story tells how God Emperor Doom made Battleworld. He is not on this cover.",
+    "note": "Widely listed as his first full appearance, though some sellers give that to #4. The story tells how God Emperor Doom made Battleworld. His mask is in the painting too, but the title covers it.",
     "ebay": "Secret Wars 2 2015 Hickman Ross",
     "credit": "eBay listing 801062040318",
     "photos": [
@@ -19,6 +19,78 @@
         "alt": "Cover of Secret Wars 2 by Alex Ross: an army of Thors raising their hammers",
         "width": 1054,
         "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-2-ribic",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #2, Esad Ribić cover",
+    "detail": "Shops got one for every 25 copies ordered. On sale 13 May 2015.",
+    "evidence": "On the cover",
+    "note": "He is top right: a huge pale hood and mask behind Thor and Mister Sinister. Sellers call it his first cover.",
+    "ebay": "Secret Wars 2 2015 Ribic variant",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-2-ribic.jpg",
+        "caption": "Front",
+        "alt": "Esad Ribić cover for Secret Wars 2: Thor, Mister Sinister and Captain Britain, with Doom’s hooded mask looming top right",
+        "width": 1087,
+        "height": 1650
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-2-second",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #2, second printing",
+    "detail": "Alex Ross’s painting with no title or text on the front. 2015.",
+    "evidence": "On the cover",
+    "note": "With the title gone you can see Doom’s giant mask in the storm above the army of Thors. The first printing hides him behind the logo.",
+    "ebay": "Secret Wars 2 2015 2nd print Ross virgin",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-2-second.jpg",
+        "caption": "Cover art",
+        "alt": "Alex Ross painting for Secret Wars 2: Doom’s giant mask in a purple sky above an army of Thors",
+        "width": 1073,
+        "height": 1650
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-3-coker",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #3, Tomm Coker cover",
+    "detail": "Shops got one for every 25 copies ordered. On sale 3 June 2015.",
+    "evidence": "On the cover",
+    "note": "Doom in his pale hood and cloak, with Susan Storm in white leaning on his chest. In this story she is at his side as his wife.",
+    "ebay": "Secret Wars 3 2015 Tomm Coker variant",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-3-coker.jpg",
+        "caption": "Front",
+        "alt": "Tomm Coker cover for Secret Wars 3: Doom in a pale hood and cloak holding Susan Storm",
+        "width": 900,
+        "height": 1366
       }
     ]
   },
@@ -42,6 +114,109 @@
         "alt": "Cover of Secret Wars 4 by Alex Ross: Doom in white robes on a throne, with members of his court around him",
         "width": 930,
         "height": 1430
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-4-second",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #4, second printing",
+    "detail": "Alex Ross’s painting with no title or text on the front. The back repeats the first cover, marked “Second printing”. 2015.",
+    "evidence": "On the cover",
+    "note": "The clearest view of Alex Ross’s God Emperor Doom, hooded and robed in white on his throne.",
+    "ebay": "Secret Wars 4 2015 2nd printing",
+    "credit": "eBay listing 227669158322",
+    "photos": [
+      {
+        "file": "secret-wars-4-second.jpg",
+        "caption": "Front",
+        "alt": "Alex Ross painting for Secret Wars 4 without lettering: Doom in white robes on his throne",
+        "width": 1000,
+        "height": 1535
+      },
+      {
+        "file": "secret-wars-4-second-back.jpg",
+        "caption": "Back",
+        "alt": "Back of the second printing, showing the original cover with the words Second Printing",
+        "width": 970,
+        "height": 1496
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-7-second",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #7, second printing",
+    "detail": "Alex Ross’s painting with no title or text on the front. The issue first went on sale on 11 November 2015.",
+    "evidence": "On the cover",
+    "note": "A giant Doom in a pale hood fills the cover, reaching down at the heroes attacking him.",
+    "ebay": "Secret Wars 7 2nd print Ross virgin",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-7-second.jpg",
+        "caption": "Cover art",
+        "alt": "Alex Ross painting for Secret Wars 7: a giant hooded Doom fighting a crowd of heroes",
+        "width": 1073,
+        "height": 1650
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-8-coker",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #8, Tomm Coker cover",
+    "detail": "Shops got one for every 25 copies ordered. On sale 9 December 2015.",
+    "evidence": "From the story",
+    "note": "A close-up of the mask in black and white, with no hood or robes to go by. We count it because this is Doom as he appears in this issue.",
+    "ebay": "Secret Wars 8 2015 Tomm Coker variant",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-8-coker.jpg",
+        "caption": "Front",
+        "alt": "Tomm Coker cover for Secret Wars 8: black and white close-up of Doom’s mask with orange eyes",
+        "width": 900,
+        "height": 1366
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-9-second",
+    "year": "2016",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "variant": true,
+    "name": "Secret Wars #9, second printing",
+    "detail": "Alex Ross’s painting with no title or text on the front. The issue first went on sale on 13 January 2016.",
+    "evidence": "On the cover",
+    "note": "His last fight. Doom, in white with his hood up, trades punches with Reed Richards.",
+    "ebay": "Secret Wars 9 2nd print Ross virgin",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-9-second.jpg",
+        "caption": "Cover art",
+        "alt": "Alex Ross painting for Secret Wars 9: Doom and Reed Richards, both in white, punching each other",
+        "width": 1073,
+        "height": 1650
       }
     ]
   },
