@@ -261,11 +261,15 @@ function openDoors() {
   $('entrance').focus({ preventScroll: true });
 }
 
+let opening = 0; // goes up whenever an opening starts or is skipped, so an old one knows to stop
+
 async function enter(withMusic) {
+  const run = ++opening;
   $('doors-ask').hidden = true;
   window.prepareSmoke?.();
   $('doors-cut').focus();
   if (withMusic) {
+    $('screening').hidden = false;
     // Cut to the music, but never keep anyone waiting on YouTube.
     const started = playerReady.then(async () => {
       player.seekTo(SONG_START, true);
@@ -273,6 +277,7 @@ async function enter(withMusic) {
       while (!playing()) await wait(30);
     }, () => {});
     await Promise.race([started, wait(3000)]);
+    if (run !== opening) return;
   } else if (!withMusic) $('screening').hidden = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return openDoors();
   window.prepareMagic?.();
@@ -283,29 +288,44 @@ async function enter(withMusic) {
     // His power wakes on the last title, just before the marble.
     if (name === 'Doom') window.smokeBehind?.($('doors-cut'), { from: 0.6, speed: 1.6 });
     await wait(BEAT * 2);
+    if (run !== opening) return;
   }
   // The gallery appears with his magic at full strength, then settles into white and gold. Skipping goes straight in.
-  if (document.documentElement.classList.contains('doors-shut')) await Promise.race([window.castMagic?.(1.3), wait(600)]);
-  openDoors();
+  await Promise.race([window.castMagic?.(1.3), wait(600)]);
+  if (run === opening) openDoors();
 }
 
-if (document.documentElement.classList.contains('doors-shut')) {
+function shutDoors() {
+  opening++;
+  document.documentElement.classList.add('doors-shut');
   for (const n of behindDoors) n.inert = true;
+  $('doors-cut').replaceChildren();
+  $('doors-ask').hidden = false;
   // Have the pictures ready before the first cut.
   for (const file of ['photos/secret-wars-3-coker.jpg', 'photos/secret-wars-4-second.jpg']) new Image().src = file;
   loadPlayer().catch(() => { $('enter').hidden = true; });
-  $('enter').addEventListener('click', () => enter(true));
-  $('enter-quiet').addEventListener('click', () => enter(false));
-  // Skipping before choosing music goes in quietly. Skipping later keeps the song on.
-  const skip = () => {
-    if (!document.documentElement.classList.contains('doors-shut')) return;
-    if (!$('doors-ask').hidden) $('screening').hidden = true;
-    openDoors();
-  };
-  $('skip').addEventListener('click', skip);
-  $('doors-cut').addEventListener('click', skip);
-  window.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'Escape') skip(); });
 }
+// Skipping before choosing music goes in quietly. Skipping later keeps the song on.
+function skip() {
+  if (!document.documentElement.classList.contains('doors-shut')) return;
+  opening++;
+  if (!$('doors-ask').hidden) $('screening').hidden = true;
+  openDoors();
+}
+$('enter').addEventListener('click', () => enter(true));
+$('enter-quiet').addEventListener('click', () => enter(false));
+$('skip').addEventListener('click', skip);
+$('doors-cut').addEventListener('click', skip);
+window.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'Escape') skip(); });
+if (document.documentElement.classList.contains('doors-shut')) shutDoors();
+
+// Replaying starts from the black screen, so music is always a fresh choice.
+$('replay').addEventListener('click', () => {
+  if (player?.pauseVideo) player.pauseVideo();
+  shutDoors();
+  ($('enter').hidden ? $('enter-quiet') : $('enter')).focus();
+});
+new IntersectionObserver(([{ isIntersecting }]) => $('replay').classList.toggle('away', !isIntersecting), { rootMargin: '-50% 0px 0px' }).observe($('entrance'));
 
 // Always ask for the newest list, so an update never shows half old and half new.
 fetch('data/items.json', { cache: 'no-cache' })
