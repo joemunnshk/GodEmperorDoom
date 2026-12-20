@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `rarity` | Optional, such as `Super rare`. Shown next to the category |
 | `name`, `detail` | Title and one line about it |
 | `note` | A sentence or two about the piece and how he looks in it |
+| `short` | Optional. A version of `note` of about 90 characters for the plaque on the wall, when `note` is longer. The details page always shows `note` |
 | `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
 | `credit` | Photo credit |
 | `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `rotate`: `true` for a Rotate button that turns it on its side |

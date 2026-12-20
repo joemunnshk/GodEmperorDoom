@@ -70,7 +70,7 @@ function work(item) {
       el('h3', { textContent: item.name }),
       el('p', { className: 'by', textContent: byline(item) }),
       el('p', { className: 'by', textContent: kinds(item) }),
-      el('p', { className: 'note', textContent: item.note }),
+      el('p', { className: 'note', textContent: item.short || item.note }),
       el('div', { className: 'actions' }, more, first.rotate && rotateButton(item, frame))));
 }
 
