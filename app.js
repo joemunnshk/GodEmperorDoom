@@ -147,6 +147,18 @@ $('viewer').addEventListener('keydown', (e) => {
 });
 window.addEventListener('hashchange', openFromHash);
 
+// Easter egg: type "doom" anywhere.
+let typed = '';
+let eggTimer = 0;
+window.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-4);
+  if (typed !== 'doom' || eggTimer) return;
+  typed = '';
+  $('egg').showPopover();
+  eggTimer = setTimeout(() => { $('egg').hidePopover(); eggTimer = 0; }, 4000);
+});
+
 // Light moves across the gold leaf with the pointer.
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   $('entrance').addEventListener('pointermove', (e) =>

@@ -30,3 +30,5 @@ Link to a piece with its id, as in `#anthology-90`.
 
 A white marble gallery with gold leaf: Cinzel for titles and years, Hanken Grotesk for everything else. Gold is for the title, frames, evidence labels and the eBay button.
 When you change `styles.css` or `app.js`, raise the `?v=` number in `index.html` so visitors get the new copy.
+
+Typing "doom" on a keyboard sets off a short easter egg.
