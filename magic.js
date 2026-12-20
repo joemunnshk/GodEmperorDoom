@@ -1,0 +1,200 @@
+// Click the card in the entrance: the gallery lights drop, light gathers in Doom's open hand,
+// emerald smoke rolls out, and the veins in the marble wake up green.
+(() => {
+  const HAND = [0.19, 0.31]; // where things sit in the photo, across and down
+  const EYES = [[0.47, 0.295], [0.55, 0.298]];
+  const CAST = 5.2; // seconds
+  const $ = (id) => document.getElementById(id);
+  const entrance = $('entrance');
+  const photo = $('summon').querySelector('img');
+
+  const marble = new Image();
+  marble.src = 'marble.webp?v=2';
+
+  const VERTEX = 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }';
+  const FRAGMENT = `
+precision highp float;
+uniform vec2 size;      // the entrance, in CSS pixels
+uniform float density;  // canvas pixels per CSS pixel
+uniform vec2 hand, eyeA, eyeB;
+uniform float card, t, front, slab, slabRatio;
+uniform sampler2D marble;
+
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float sum = 0.0, amp = 0.5;
+  for (int i = 0; i < 5; i++) { sum += amp * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; amp *= 0.5; }
+  return sum;
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  vec2 p = (px - hand) / card;
+  float r = length(p);
+
+  float lights = smoothstep(0.0, 0.7, t) * (1.0 - smoothstep(3.6, 5.2, t)); // how far the room has dimmed
+  float gather = smoothstep(0.1, 0.9, t) * (1.0 - smoothstep(2.6, 4.4, t));
+  float out_ = max(t - 0.6, 0.0);
+  float reach = 4.2 * (1.0 - exp(-0.95 * out_));
+  float settle = 1.0 - smoothstep(2.7, 4.7, t);
+
+  // Smoke folded through itself twice, drifting out from the hand and up.
+  vec2 q = p * 1.25 - normalize(p + 1e-4) * out_ * 0.42 + vec2(0.0, out_ * 0.16);
+  vec2 w = vec2(fbm(q + vec2(0.0, t * 0.16)), fbm(q + vec2(5.2, 1.3) - t * 0.12));
+  vec2 v = vec2(fbm(q + 2.6 * w + vec2(1.7, 9.2)), fbm(q + 2.6 * w + vec2(8.3, 2.8)));
+  float body = fbm(q + 2.4 * v);
+  float edge = 1.0 - smoothstep(reach * 0.3, reach, r + (w.x - 0.5) * 1.3);
+  float smoke = smoothstep(0.33, 0.6, body) * edge * settle;
+  float fold = pow(smoothstep(0.42, 0.66, body) * smoothstep(0.36, 0.62, v.x), 1.4) * edge * settle;
+  float near = exp(-r * 1.15);
+
+  vec3 deep = vec3(0.004, 0.11, 0.06), emerald = vec3(0.03, 0.56, 0.29), hot = vec3(0.62, 1.0, 0.78);
+  vec3 smokeColour = mix(deep, emerald, smoothstep(0.2, 1.1, smoke * body * 1.5 + near * 0.45));
+  smokeColour = mix(smokeColour, hot, clamp(fold * (0.3 + near * 0.9), 0.0, 1.0));
+
+  vec3 colour; float alpha;
+  float foot = 1.0 - smoothstep(size.y * 0.985, size.y, px.y); // the dark fades out before the gallery starts
+  if (front < 0.5) {
+    vec3 room = mix(vec3(0.012, 0.035, 0.028), vec3(0.02, 0.17, 0.1), exp(-r * 0.85) * gather);
+    colour = room; alpha = lights * 0.93 * foot;
+    colour *= alpha;
+
+    // The same marble, read back, so its veins can carry the light.
+    vec2 uv = vec2((px.x - (size.x - slab) * 0.5) / slab, fract(px.y / (slab * slabRatio)));
+    vec3 stone = texture2D(marble, uv).rgb;
+    float vein = smoothstep(0.05, 0.22, 0.93 - dot(stone, vec3(0.3, 0.59, 0.11))) + smoothstep(0.06, 0.25, stone.r - stone.b);
+    float wave = smoothstep(0.0, 0.9, out_ * 2.1 - r + (w.y - 0.5) * 0.6);
+    float pulse = 0.55 + 0.45 * exp(-2.0 * abs(out_ * 2.1 - r - 0.5));
+    vec3 lit = mix(emerald, hot, 0.3 * pulse) * min(vein, 1.0) * wave * pulse * settle * foot;
+    colour += lit * 1.25; alpha = max(alpha, max(lit.g, 0.0) * 0.6);
+
+    float a = smoke * 0.88 * foot;
+    colour = colour * (1.0 - a) + smokeColour * a; alpha = alpha + a * (1.0 - alpha);
+  } else {
+    float a = smoke * foot * 0.5 * smoothstep(0.12, 0.8, r + 0.25 * body);
+    colour = smokeColour * a; alpha = a;
+
+    // White heat in the palm, with light spilling off it.
+    float flicker = 0.93 + 0.07 * noise(vec2(t * 7.0, 3.0));
+    float core = 0.95 * exp(-r * r * 900.0) + 0.5 * exp(-r * r * 110.0) + 0.42 * exp(-r * 5.2);
+    core *= gather * flicker;
+    float rays = pow(noise(vec2(atan(p.y, p.x) * 3.2, t * 0.35)), 3.0) * exp(-r * 1.9) * gather * smoothstep(0.02, 0.25, r);
+    vec3 light = mix(emerald * 1.25, vec3(0.93, 1.0, 0.95), smoothstep(0.45, 1.35, core)) * core + emerald * rays * 0.7;
+
+    float eyes = exp(-dot(px - eyeA, px - eyeA) / (card * card) * 2600.0) + exp(-dot(px - eyeB, px - eyeB) / (card * card) * 2600.0);
+    light += mix(emerald, hot, 0.65) * eyes * gather;
+
+    // Embers on the air. A few hang close to the lens, big and soft.
+    for (int i = 0; i < 34; i++) {
+      float n = float(i);
+      float a1 = hash(vec2(n, 1.7)) * 6.2832, s = hash(vec2(n, 4.1)), k = hash(vec2(n, 8.3));
+      float age = out_ - k * 1.1;
+      if (age <= 0.0) continue;
+      float far = (0.25 + 2.3 * s) * (1.0 - exp(-0.8 * age));
+      vec2 e = vec2(cos(a1), sin(a1)) * far + vec2(0.07 * sin(age * 1.4 + n), -0.1 * age - 0.03 * sin(age * 2.0 + n * 2.0));
+      float lens = step(0.82, hash(vec2(n, 6.6)));
+      float rad = mix(0.004 + 0.007 * k, 0.03 + 0.035 * k, lens);
+      float d = length(p - e);
+      float glow = mix(exp(-d * d / (rad * rad)) + 0.18 * exp(-d / (rad * 3.2)), 0.2 * (1.0 - smoothstep(rad * 0.82, rad, d)), lens);
+      light += mix(emerald * 1.3, hot, mix(0.65, 0.1, lens)) * glow * smoothstep(0.0, 0.3, age) * settle * (0.65 + 0.35 * sin(age * 5.0 + n * 3.0));
+    }
+    float la = clamp(max(light.r, max(light.g, light.b)), 0.0, 1.0);
+    light = min(light, vec3(1.0));
+    colour = colour * (1.0 - la) + light; alpha = la + alpha * (1.0 - la);
+  }
+  colour += (hash(gl_FragCoord.xy + t) - 0.5) / 255.0 * alpha; // no banding in the dark
+  gl_FragColor = vec4(clamp(colour, 0.0, 1.0), clamp(alpha, 0.0, 1.0));
+}`;
+
+  function layer(canvas, front) {
+    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(shader)); return null; }
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(program, 'a');
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, marble);
+    const at = (name) => gl.getUniformLocation(program, name);
+    gl.uniform1f(at('front'), front);
+    return {
+      measure(set) {
+        canvas.width = Math.round(set.size[0] * set.density);
+        canvas.height = Math.round(set.size[1] * set.density);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        for (const [name, value] of Object.entries(set)) Array.isArray(value) ? gl.uniform2f(at(name), ...value) : gl.uniform1f(at(name), value);
+      },
+      draw(t) { gl.uniform1f(at('t'), t); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+      clear() { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); },
+    };
+  }
+
+  function measure() {
+    const box = entrance.getBoundingClientRect();
+    const card = photo.getBoundingClientRect();
+    const at = ([x, y]) => [card.left - box.left + card.width * x, card.top - box.top + card.height * y];
+    const slab = Math.max(box.width, 1500); // matches --marble in styles.css
+    return {
+      size: [box.width, box.height],
+      // Smoke is soft, so it is drawn small and scaled up. That keeps it smooth on slower machines.
+      density: Math.min(1, Math.sqrt(700000 / (box.width * box.height))),
+      hand: at(HAND), eyeA: at(EYES[0]), eyeB: at(EYES[1]), card: card.width, slab, slabRatio: marble.naturalHeight / marble.naturalWidth,
+    };
+  }
+
+  // Built when a pointer or the keyboard first reaches the card, so the click itself never waits.
+  let ready;
+  const prepare = () => (ready ??= (async () => {
+    await marble.decode().catch(() => {});
+    if (!marble.naturalWidth) return null;
+    const layers = [layer($('magic-back'), 0), layer($('magic-front'), 1)];
+    if (layers.includes(null)) return null;
+    for (const l of layers) { l.measure(measure()); l.draw(0); l.clear(); }
+    return layers;
+  })());
+  for (const type of ['pointerenter', 'pointerdown', 'focus']) $('summon').addEventListener(type, () => { if (!casting && !matchMedia('(prefers-reduced-motion: reduce)').matches) prepare(); });
+
+  let casting = false;
+  async function cast() {
+    if (casting) return;
+    casting = true;
+    const layers = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : await prepare();
+    const set = layers && measure();
+    for (const l of layers || []) l.measure(set);
+    let start;
+    const frame = (now) => {
+      if (start === undefined) { start = now; entrance.classList.add(layers ? 'cast' : 'cast-still'); }
+      const t = (now - start) / 1000;
+      if (t >= CAST) {
+        for (const l of layers || []) l.clear();
+        entrance.classList.remove('cast', 'cast-still');
+        casting = false;
+        return;
+      }
+      for (const l of layers || []) l.draw(t);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  $('summon').addEventListener('click', cast);
+})();

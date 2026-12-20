@@ -47,4 +47,4 @@ Typing "doom" on a keyboard sets off a short easter egg.
 
 Figures all hang in a 3:4 frame. The whole photo shows on white by default. On a photo, `crop` (such as `74% 50%`) fills the frame instead, centred on that point, and `backdrop` changes the colour behind it.
 
-Clicking the card in the entrance casts green magic from his hand (`castMagic` in `app.js`). `HAND` and `EYES` are positions in that photo, so change them if the photo changes. With reduced motion on, only the green glow shows.
+Clicking the card in the entrance dims the room and casts emerald smoke from Doom's hand (`magic.js`, WebGL). `HAND` and `EYES` are positions in that photo, so change them if the photo changes. It reads `marble.webp` to light the veins, so keep `slab` in step with `--marble` in `styles.css`. With reduced motion on, or without WebGL, only a soft green glow shows.
