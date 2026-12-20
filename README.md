@@ -40,7 +40,7 @@ When you change `styles.css` or `app.js`, raise the `?v=` number in `index.html`
 
 ## The opening
 
-The site opens on black and asks for a click, because browsers block sound until a visitor clicks. Title cards then cut to the beat of "All Caps" by Madvillain, and the white gallery appears. The Skip button, the right arrow key, Escape or a click on the titles goes straight to the gallery. It shows once per visit, and is skipped for links to a single piece. If YouTube does not load, everything carries on in silence. Clicking the card in the entrance also starts the song if it is not already playing.
+The site opens on black and asks for a click, because browsers block sound until a visitor clicks. Title cards then cut to the beat of "All Caps" by Madvillain, and the white gallery appears. The Skip button, the right arrow key, Escape or a click on the titles goes straight to the gallery. It shows once per visit, and is skipped for links to a single piece. If YouTube does not load, everything carries on in silence. The gallery appears with the green magic already going (`castMagic`), unless the titles were skipped. Clicking the card in the entrance also starts the song if it is not already playing.
 The song plays in YouTube's own player, which must stay visible under YouTube's rules. Do not host a copy of the song. `SONG`, `SONG_START` and `BEAT` in `app.js` set the video, the starting second and the timing.
 
 Typing "doom" on a keyboard sets off a short easter egg.
@@ -48,3 +48,5 @@ Typing "doom" on a keyboard sets off a short easter egg.
 Figures all hang in a 3:4 frame. The whole photo shows on white by default. On a photo, `crop` (such as `74% 50%`) fills the frame instead, centred on that point, and `backdrop` changes the colour behind it.
 
 Clicking the card in the entrance dims the room and casts emerald smoke from Doom's hand (`magic.js`, WebGL). `HAND` and `EYES` are positions in that photo, so change them if the photo changes. It reads `marble.webp` to light the veins, so keep `slab` in step with `--marble` in `styles.css`. With reduced motion on, or without WebGL, only a soft green glow shows. `smokeBehind` plays the same smoke behind the last title of the opening and the typed "doom".
+
+The throne back behind that card is an inline drawing in `index.html`, sized from the card by `--frame` in `styles.css`. Its emblem (`.crest`) sits above "God Emperor" and glows green during the magic.

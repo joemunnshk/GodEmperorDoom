@@ -177,16 +177,20 @@ void main() {
   for (const type of ['pointerenter', 'pointerdown', 'focus']) $('summon').addEventListener(type, () => { if (!casting && !matchMedia('(prefers-reduced-motion: reduce)').matches) prepare(); });
 
   let casting = false;
-  async function cast() {
+  // `from` starts partway through, so the opening can hand over to a room that is already dark.
+  async function cast(from = 0) {
     if (casting) return;
     casting = true;
     const layers = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : await prepare();
     const set = layers && measure();
     for (const l of layers || []) l.measure(set);
+    entrance.style.setProperty('--cast-from', `${-from}s`);
+    let started;
+    const first = new Promise((resolve) => { started = resolve; });
     let start;
     const frame = (now) => {
       if (start === undefined) { start = now; entrance.classList.add(layers ? 'cast' : 'cast-still'); }
-      const t = (now - start) / 1000;
+      const t = from + (now - start) / 1000;
       if (t >= CAST) {
         for (const l of layers || []) l.clear();
         entrance.classList.remove('cast', 'cast-still');
@@ -194,11 +198,15 @@ void main() {
         return;
       }
       for (const l of layers || []) l.draw(t);
+      started();
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+    return first;
   }
-  $('summon').addEventListener('click', cast);
+  $('summon').addEventListener('click', () => cast());
+  window.prepareMagic = prepare;
+  window.castMagic = cast;
 
   // The same smoke for the dark screens: behind the last title of the opening, and behind the typed "doom".
   // One canvas moves between them. `from` and `speed` pick the stretch of the cast that plays.

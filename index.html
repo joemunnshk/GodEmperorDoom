@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 <script>
 // The dark opening shows once per visit, and never over a link to a single piece.
 if (!location.hash && !sessionStorage.getItem('entered')) document.documentElement.classList.add('doors-shut');
@@ -35,8 +35,26 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
 <a class="skip-link" href="#gallery">Skip to the collection</a>
 <header class="entrance" id="entrance" tabindex="-1">
   <h1 class="sr-only">God Emperor Doom</h1>
-  <p class="over foil" aria-hidden="true">God Emperor</p>
+  <div class="title">
+    <svg class="crest" viewBox="-76 -54 152 108" aria-hidden="true">
+      <path fill="#fffdf8" stroke="#c48a28" stroke-width="2.6" d="M-74 -1400V27L-48 53H48L74 27V-1400Z"/>
+      <g class="crest-lines" fill="none"><path stroke-width="3.4" d="M0 -42L36.4 -21L36.4 21L0 42L-36.4 21L-36.4 -21Z"/><path stroke-width="1.4" d="M0 -35.3L30.6 -17.6L30.6 17.6L0 35.3L-30.6 17.6L-30.6 -17.6Z"/><path stroke-width="2" d="M0 -19.3L16.7 -9.7L16.7 9.7L0 19.3L-16.7 9.7L-16.7 -9.7Z"/><path stroke-width="1.4" d="M0 -19.3L0 -35.3M0 -35.3L16.7 -9.7M0 -35.3L-16.7 -9.7M16.7 -9.7L30.6 -17.6M30.6 -17.6L16.7 9.7M30.6 -17.6L0 -19.3M16.7 9.7L30.6 17.6M30.6 17.6L0 19.3M30.6 17.6L16.7 -9.7M0 19.3L0 35.3M0 35.3L-16.7 9.7M0 35.3L16.7 9.7M-16.7 9.7L-30.6 17.6M-30.6 17.6L-16.7 -9.7M-30.6 17.6L0 19.3M-16.7 -9.7L-30.6 -17.6M-30.6 -17.6L-0 -19.3M-30.6 -17.6L-16.7 9.7M0 -19.3L0 0L16.7 9.7M0 0L-16.7 9.7"/></g>
+    </svg>
+    <p class="over foil" aria-hidden="true">God Emperor</p>
+  </div>
   <div class="spire">
+    <svg class="throne" viewBox="-360 -300 720 988" aria-hidden="true">
+      <defs>
+        <linearGradient id="throne-gold" x2="1" y2=".25"><stop offset="0" stop-color="#8d5710"/><stop offset=".2" stop-color="#dba544"/><stop offset=".38" stop-color="#f6dc95"/><stop offset=".52" stop-color="#c98d2c"/><stop offset=".78" stop-color="#e6b95c"/><stop offset="1" stop-color="#8d5710"/></linearGradient>
+        <linearGradient id="throne-sheen" x2="1"><stop stop-color="#e3ddd6"/><stop offset=".5" stop-color="#fffdf8"/><stop offset="1" stop-color="#dcd5cd"/></linearGradient>
+        <pattern id="throne-marble" patternUnits="userSpaceOnUse" x="-520" y="-420" width="1500" height="1500"><image href="marble.webp?v=2" width="1500" height="1500" preserveAspectRatio="xMidYMid slice"/></pattern>
+      </defs>
+      <path class="throne-stone" fill="#f8f5f1" d="M-196 688V306L-318 176L-352 -300V-1400H352V-300L318 176L196 306V688Z"/>
+      <path fill="url(#throne-marble)" d="M-196 688V306L-318 176L-352 -300V-1400H352V-300L318 176L196 306V688Z"/>
+      <path fill="url(#throne-sheen)" opacity=".28" d="M-196 688V306L-318 176L-352 -300V-1400H352V-300L318 176L196 306V688Z"/>
+      <path fill="none" stroke="url(#throne-gold)" stroke-width="4" d="M-195.02 688V306L-316.41 176L-350.24 -300V-1400H350.24V-300L316.41 176L195.02 306V688Z"/>
+      <path fill="none" stroke="url(#throne-gold)" stroke-width="1.3" d="M-188.552 688V306L-305.916 176L-338.624 -300V-1400H338.624V-300L305.916 176L188.552 306V688Z"/>
+    </svg>
     <span class="half left foil" aria-hidden="true">Do</span>
     <button type="button" class="frame" id="summon" aria-label="Release Doom’s magic and play music"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></button>
     <span class="half right foil" aria-hidden="true">om</span>
@@ -88,7 +106,7 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
   <p class="egg-word" aria-label="Doom"><span class="foil">D</span><span class="foil">O</span><span class="foil">O</span><span class="foil">M</span></p>
   <p class="egg-line">All of Battleworld kneels.</p>
 </div>
-<script src="app.js?v=20" defer></script>
-<script src="magic.js?v=2" defer></script>
+<script src="app.js?v=21" defer></script>
+<script src="magic.js?v=3" defer></script>
 </body>
 </html>

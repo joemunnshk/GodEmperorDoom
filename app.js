@@ -275,6 +275,7 @@ async function enter(withMusic) {
     await Promise.race([started, wait(3000)]);
   } else if (!withMusic) $('screening').hidden = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return openDoors();
+  window.prepareMagic?.();
   for (const name of ['God', 'shot-hand', 'Emperor', 'shot-throne', 'Doom']) {
     $('doors-cut').replaceChildren(name.startsWith('shot')
       ? el('div', { className: `shot ${name}` })
@@ -283,6 +284,8 @@ async function enter(withMusic) {
     if (name === 'Doom') window.smokeBehind?.($('doors-cut'), { from: 0.6, speed: 1.6 });
     await wait(BEAT * 2);
   }
+  // The gallery appears with his magic at full strength, then settles into white and gold. Skipping goes straight in.
+  if (document.documentElement.classList.contains('doors-shut')) await Promise.race([window.castMagic?.(1.3), wait(600)]);
   openDoors();
 }
 
