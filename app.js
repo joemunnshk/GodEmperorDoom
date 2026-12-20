@@ -112,6 +112,13 @@ const KEEP = {
   cards: (i) => !($('no-duplicates').checked && i.duplicate) && !($('no-text').checked && i.text) && ($('sketches').checked || !i.sketch),
 };
 
+// Every plaque on the page is as tall as the one with the most to say.
+function levelPlaques() {
+  const plaques = [...$('walls').querySelectorAll('.label')];
+  $('walls').style.removeProperty('--plaque');
+  if (plaques.length) $('walls').style.setProperty('--plaque', `${Math.ceil(Math.max(...plaques.map((p) => p.getBoundingClientRect().height)))}px`);
+}
+
 function render() {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', String(b.dataset.key === category));
   $('cover-toggles').hidden = category !== 'comics';
@@ -122,6 +129,7 @@ function render() {
   $('walls').replaceChildren(...(shown.length
     ? [...years.values()].map(wall)
     : [el('p', { className: 'empty', textContent: 'Nothing here yet.' })]));
+  levelPlaques();
   $('status').textContent = `${shown.length} ${shown.length === 1 ? 'piece' : 'pieces'} shown`;
 }
 
@@ -152,6 +160,8 @@ function showActiveFilter() {
 }
 
 $('foot-disclosure').textContent = EBAY_DISCLOSURE;
+window.addEventListener('resize', levelPlaques);
+document.fonts.addEventListener('loadingdone', levelPlaques);
 // A cover is standard or a variant, so ticking one box clears the other.
 for (const [id, other] of [['standards', 'variants'], ['variants', 'standards']]) {
   $(id).addEventListener('change', () => { if ($(id).checked) $(other).checked = false; render(); });

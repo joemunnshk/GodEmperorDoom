@@ -84,13 +84,13 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 /* Figure photos come in every shape, so they all hang in the same 3:4 frame. */
 .figure .frame img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 /* A printed wall card, so the words never sit on a vein. */
-.label { align-self: start; margin-top: 2rem; padding: 1.25rem 1.4rem 0.9rem; background: var(--paper); border: 1px solid var(--line); }
+.label { display: flex; flex-direction: column; align-self: start; min-height: var(--plaque, 0); margin-top: 2rem; padding: 1.25rem 1.4rem 0.9rem; background: var(--paper); border: 1px solid var(--line); }
 .label h3 { font: 600 1.12rem/1.35 var(--sans); letter-spacing: -0.005em; text-wrap: balance; }
 .by { font-size: 0.95rem; }
 .note { margin-top: 0.85rem; font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; }
 .more { padding: 0.5rem 0; border: 0; background: none; color: var(--ink); font: 500 0.95rem/1.4 var(--sans); text-decoration: underline; text-decoration-color: #c48a28; text-underline-offset: 0.3em; cursor: pointer; transition: color var(--ease); }
 .more:hover { color: var(--gold-text); }
-.actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; margin-top: 0.6rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; margin-top: auto; padding-top: 0.6rem; }
 .rotate { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.8rem; border: 1px solid #8d869e; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem/1.4 var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
 .rotate:hover { color: var(--gold-text); border-color: var(--gold-text); }
 /* The frame turns in place. Beside a portrait card it grows to match; on a phone it shrinks to stay clear of its label. */
