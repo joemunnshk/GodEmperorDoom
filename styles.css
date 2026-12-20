@@ -26,6 +26,7 @@ p, h1, h2, h3, figure { margin: 0; }
 h2, h3 { color: var(--ink); font-weight: 500; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 5px; }
+[tabindex='-1']:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.6rem 1rem; background: var(--paper); color: var(--ink); }
 .skip-link:focus { top: 1rem; }
@@ -82,8 +83,7 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .label { align-self: start; margin-top: 2rem; padding: 1.25rem 1.4rem 0.9rem; background: var(--paper); border: 1px solid var(--line); }
 .label h3 { font: 600 1.12rem/1.35 var(--sans); letter-spacing: -0.005em; text-wrap: balance; }
 .by { font-size: 0.95rem; }
-.evidence { margin-top: 0.85rem; color: var(--gold-text); font-weight: 600; font-size: 0.95rem; }
-.note { font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; }
+.note { margin-top: 0.85rem; font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; }
 .more { margin-top: 0.6rem; padding: 0.5rem 0; border: 0; background: none; color: var(--ink); font: 500 0.95rem/1.4 var(--sans); text-decoration: underline; text-decoration-color: #c48a28; text-underline-offset: 0.3em; cursor: pointer; transition: color var(--ease); }
 .more:hover { color: var(--gold-text); }
 .empty { padding: 7rem 1.25rem; text-align: center; font-size: 1.1rem; }
@@ -128,6 +128,39 @@ html:has(dialog[open]) { overflow: hidden; }
   .row { grid-template-columns: minmax(0, 340px); }
   .work:last-child:nth-child(odd) { width: 100%; }
 }
+/* The opening: small wide capitals on black, hard cuts, firelight. Then the marble. */
+.doors { display: none; }
+.doors-shut { overflow: hidden; background: #000; }
+.doors-shut .doors { display: grid; place-items: center; position: fixed; inset: 0; z-index: 10; background: #000; color: #f4f1ea; }
+.card { font: 500 clamp(0.95rem, 1.5vw, 1.3rem)/1.4 var(--sans); letter-spacing: 0.34em; margin-right: -0.34em; text-transform: uppercase; }
+.doors-ask { display: grid; justify-items: center; gap: 0.75rem; padding: 1.25rem; }
+.doors-ask .card { margin-bottom: 2rem; }
+.doors-ask button { min-height: 2.75rem; padding: 0 1.4rem; border: 1px solid transparent; border-radius: 2px; background: none; color: #cfc8ba; font: 500 1rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
+.doors-ask #enter { border-color: #c48a28; color: #f3d084; }
+.doors-ask button:hover { color: #fff; border-color: #f3d084; }
+.doors :focus-visible { outline-color: #f3d084; }
+.doors-cut { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.doors-ask:not([hidden]) + .doors-cut { display: none; }
+/* Each shot is taller than the last, until the gallery fills the screen. */
+.shot { position: relative; width: 100%; overflow: hidden; }
+.shot::before { content: ''; position: absolute; inset: 0; animation: push-in 1.4s linear both; }
+.shot::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 25%, rgba(255, 150, 50, 0.42), rgba(70, 22, 0, 0.35) 45%, rgba(0, 0, 0, 0.75)); mix-blend-mode: multiply; }
+.shot-hand { height: 46svh; }
+.shot-hand::before { background: url(photos/secret-wars-3-coker.jpg) 50% 27% / cover; filter: sepia(0.75) saturate(2) hue-rotate(-12deg) brightness(0.85); }
+.shot-throne { height: 72svh; }
+.shot-throne::after { background: radial-gradient(ellipse 34% 85% at 50% 38%, #ffd9a0 30%, #7a3a10 62%, #000 100%); }
+.shot-throne::before { background: url(photos/secret-wars-4-second.jpg) 50% 42% / cover; filter: sepia(0.35) saturate(1.3) brightness(0.9); }
+@keyframes push-in { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* The song hangs under the entrance like any other work. */
+.screening { display: grid; justify-items: center; padding: 1rem 1.25rem 3rem; }
+.screening .frame { width: min(100%, 620px); cursor: default; transform: none; }
+.screening iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; }
+.screening .label { width: min(100%, 620px); }
+.screening h2 { font: 600 1.12rem/1.35 var(--sans); }
+.music { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 2; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #c48a28; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
+.music:hover { color: var(--gold-text); border-color: var(--gold-text); }
+
 /* Typing "doom": the lights go out and the name lands a letter at a time. */
 .egg { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; pointer-events: none; color: #f3e3bd; background: radial-gradient(circle at 50% 45%, #2b2440, #08070c 70%); text-align: center; }
 .egg:popover-open { display: grid; align-content: center; gap: 1.5rem; animation: egg-lights 4s both; }
@@ -144,6 +177,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .egg:popover-open, .egg * { animation: none !important; }
+  .egg:popover-open, .egg *, .shot::before { animation: none !important; }
   .frame:hover { transform: none; }
 }

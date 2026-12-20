@@ -55,7 +55,6 @@ function work(item) {
       el('h3', { textContent: item.name }),
       el('p', { className: 'by', textContent: byline(item) }),
       el('p', { className: 'by', textContent: kinds(item) }),
-      el('p', { className: 'evidence', textContent: item.evidence }),
       el('p', { className: 'note', textContent: item.note }),
       more));
 }
@@ -76,7 +75,6 @@ function openViewer(item) {
     el('p', { textContent: byline(item) }),
     el('p', { textContent: kinds(item) }),
     el('p', { className: 'detail', textContent: item.detail }),
-    el('p', { className: 'evidence', textContent: item.evidence }),
     el('p', { className: 'note', textContent: item.note }),
     item.ebay && el('a', { className: 'buy', href: EBAY_SEARCH(item.ebay), target: '_blank', rel: 'sponsored noopener', textContent: 'Find on eBay' }),
     item.ebay && el('p', { className: 'disclosure', textContent: EBAY_DISCLOSURE }),
@@ -163,6 +161,90 @@ window.addEventListener('keydown', (e) => {
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   $('entrance').addEventListener('pointermove', (e) =>
     $('entrance').style.setProperty('--sheen', `${(e.clientX / innerWidth) * 100}%`));
+}
+
+// The opening: black title cards cut against close-ups, then the white gallery.
+// The song plays in YouTube's own player, which hangs under the entrance.
+const SONG = 'gSJeHDlhYls';
+const SONG_START = 11.55; // seconds in, where the beat drops
+const BEAT = 687.5; // milliseconds
+let player;
+let playerReady;
+
+function loadPlayer() {
+  playerReady ??= new Promise((resolve, reject) => {
+    $('screening').hidden = false;
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('player', {
+        videoId: SONG, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { player.setVolume(60); $('music').hidden = false; resolve(); },
+          onError: reject,
+          onStateChange: ({ data }) => {
+            const on = data === YT.PlayerState.PLAYING || data === YT.PlayerState.BUFFERING;
+            $('music').textContent = on ? 'Stop music' : 'Play music';
+          },
+        },
+      });
+    };
+    document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api', onerror: reject }));
+  });
+  // Blocked or offline: take the empty frame down and carry on without it.
+  Promise.race([playerReady, wait(12000).then(() => { if (!player?.playVideo) throw new Error('YouTube did not load'); })])
+    .catch(() => { $('screening').hidden = $('music').hidden = true; });
+  return playerReady;
+}
+const playing = () => player?.getPlayerState?.() === 1;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+$('music').addEventListener('click', async () => {
+  if (playing()) { player.pauseVideo(); return; }
+  $('screening').hidden = false;
+  await loadPlayer().then(() => player.playVideo(), () => {});
+});
+
+const doors = $('doors');
+const behindDoors = [...document.body.children].filter((n) => n !== doors && n.tagName !== 'SCRIPT');
+
+function openDoors() {
+  if (!document.documentElement.classList.contains('doors-shut')) return;
+  document.documentElement.classList.remove('doors-shut');
+  for (const n of behindDoors) n.inert = false;
+  sessionStorage.setItem('entered', '1');
+  scrollTo(0, 0);
+  $('entrance').focus({ preventScroll: true });
+}
+
+async function enter(withMusic) {
+  $('doors-ask').hidden = true;
+  $('doors-cut').focus();
+  if (withMusic) {
+    // Cut to the music, but never keep anyone waiting on YouTube.
+    const started = playerReady.then(async () => {
+      player.seekTo(SONG_START, true);
+      player.playVideo();
+      while (!playing()) await wait(30);
+    }, () => {});
+    await Promise.race([started, wait(3000)]);
+  } else if (!withMusic) $('screening').hidden = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return openDoors();
+  for (const name of ['God', 'shot-hand', 'Emperor', 'shot-throne', 'Doom']) {
+    $('doors-cut').replaceChildren(name.startsWith('shot')
+      ? el('div', { className: `shot ${name}` })
+      : el('p', { className: 'card', textContent: name }));
+    await wait(BEAT * 2);
+  }
+  openDoors();
+}
+
+if (document.documentElement.classList.contains('doors-shut')) {
+  for (const n of behindDoors) n.inert = true;
+  loadPlayer().catch(() => { $('enter').hidden = true; });
+  $('enter').addEventListener('click', () => enter(true));
+  $('enter-quiet').addEventListener('click', () => enter(false));
+  $('doors-cut').addEventListener('click', openDoors);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') openDoors(); });
 }
 
 fetch('data/items.json')

@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
 | `name`, `detail` | Title and one line about it |
-| `evidence`, `note` | How we know it is God Emperor Doom, as a short label and a sentence or two |
+| `note` | A sentence or two about the piece and how he looks in it |
 | `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
 | `credit` | Photo credit |
 | `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall |
@@ -29,7 +29,12 @@ Link to a piece with its id, as in `#anthology-90`.
 
 ## The look
 
-`marble.webp` joins top to bottom and repeats down the whole page. A white marble gallery with gold leaf: Cinzel for titles and years, Hanken Grotesk for everything else. Gold is for the title, frames, evidence labels and the eBay button.
+`marble.webp` joins top to bottom and repeats down the whole page. A white marble gallery with gold leaf: Cinzel for titles and years, Hanken Grotesk for everything else. Gold is for the title, frames and the eBay button.
 When you change `styles.css` or `app.js`, raise the `?v=` number in `index.html` so visitors get the new copy.
+
+## The opening
+
+The site opens on black and asks for a click, because browsers block sound until a visitor clicks. Title cards then cut to the beat of "All Caps" by Madvillain, and the white gallery appears. It shows once per visit, and is skipped for links to a single piece. If YouTube does not load, everything carries on in silence.
+The song plays in YouTube's own player, which must stay visible under YouTube's rules. Do not host a copy of the song. `SONG`, `SONG_START` and `BEAT` in `app.js` set the video, the starting second and the timing.
 
 Typing "doom" on a keyboard sets off a short easter egg.

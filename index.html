@@ -4,23 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>God Emperor Doom: the gallery</title>
-<meta name="description" content="Cards, comics, figures and art of God Emperor Doom, the white-robed Doom from Marvel's Secret Wars (2015), with a note on how each one was identified.">
+<meta name="description" content="Cards, comics, figures and art of God Emperor Doom, the white-robed Doom from Marvel's Secret Wars (2015).">
 <meta name="theme-color" content="#f6f5f9">
 <link rel="canonical" href="https://joemunnshk.github.io/GodEmperorDoom/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="God Emperor Doom: the gallery">
-<meta property="og:description" content="The white-robed Doom from Secret Wars (2015), and how each piece was identified.">
+<meta property="og:description" content="Cards, comics, figures and art of the white-robed Doom from Secret Wars (2015).">
 <meta property="og:url" content="https://joemunnshk.github.io/GodEmperorDoom/">
 <meta property="og:image" content="https://joemunnshk.github.io/GodEmperorDoom/photos/anthology-90.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
+<script>
+// The dark opening shows once per visit, and never over a link to a single piece.
+if (!location.hash && !sessionStorage.getItem('entered')) document.documentElement.classList.add('doors-shut');
+</script>
 </head>
 <body>
+<div class="doors" id="doors" role="dialog" aria-modal="true" aria-label="Entrance">
+  <div class="doors-ask" id="doors-ask">
+    <p class="card">Doom awaits</p>
+    <button type="button" id="enter">Enter with music</button>
+    <button type="button" id="enter-quiet">Enter without music</button>
+  </div>
+  <div class="doors-cut" id="doors-cut" tabindex="-1" aria-label="Opening titles. Press Escape to skip."></div>
+</div>
 <a class="skip-link" href="#gallery">Skip to the collection</a>
-<header class="entrance" id="entrance">
+<header class="entrance" id="entrance" tabindex="-1">
   <h1 class="sr-only">God Emperor Doom</h1>
   <p class="over foil" aria-hidden="true">God Emperor</p>
   <div class="spire">
@@ -28,8 +40,16 @@
     <a class="frame" href="#anthology-90"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></a>
     <span class="half right foil" aria-hidden="true">om</span>
   </div>
-  <p class="intro">Collectibles of the white-robed Doom who ruled Battleworld in Secret Wars (2015), and how we know each one is him.</p>
+  <p class="intro">Collectibles of the white-robed Doom who ruled Battleworld in Secret Wars (2015).</p>
 </header>
+<section class="screening" id="screening" aria-labelledby="screening-title" hidden>
+  <div class="frame"><div id="player"></div></div>
+  <div class="label">
+    <h2 id="screening-title">“All Caps” by Madvillain</h2>
+    <p class="by">MF DOOM and Madlib, 2004. Video by Stones Throw on YouTube.</p>
+    <p class="note">MF DOOM took his name and his metal mask from Doctor Doom.</p>
+  </div>
+</section>
 <main id="gallery" tabindex="-1">
   <nav class="filters" id="filters" aria-label="Filter by category"></nav>
   <label class="variant-toggle" id="variant-toggle" hidden><input type="checkbox" id="variants"> Variant covers only</label>
@@ -53,10 +73,11 @@
     <div class="plaque" id="plaque"></div>
   </div>
 </dialog>
+<button type="button" class="music" id="music">Play music</button>
 <div class="egg" id="egg" popover="manual">
   <p class="egg-word" aria-label="Doom"><span class="foil">D</span><span class="foil">O</span><span class="foil">O</span><span class="foil">M</span></p>
   <p class="egg-line">All of Battleworld kneels.</p>
 </div>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
