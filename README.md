@@ -18,6 +18,9 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `cosplay`. `comics` shows as Comics/books and includes sketchbooks. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
 | `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics/books |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
+| `standard` | `true` on a standard comic cover, for the "Standard covers only" box |
+| `duplicate` | `true` on a card that repeats another card's picture. Hidden on Cards until "Hide duplicates" is unticked |
+| `heroclix` | `true` on a HeroClix card. Hidden on Cards until "Hide HeroClix" is unticked |
 | `rarity` | Optional, such as `Super rare`. Shown next to the category |
 | `name`, `detail` | Title and one line about it |
 | `note` | A sentence or two about the piece and how he looks in it |
@@ -40,3 +43,5 @@ The site opens on black and asks for a click, because browsers block sound until
 The song plays in YouTube's own player, which must stay visible under YouTube's rules. Do not host a copy of the song. `SONG`, `SONG_START` and `BEAT` in `app.js` set the video, the starting second and the timing.
 
 Typing "doom" on a keyboard sets off a short easter egg.
+
+Figures all hang in a 3:4 frame. The whole photo shows on white by default. On a photo, `crop` (such as `74% 50%`) fills the frame instead, centred on that point, and `backdrop` changes the colour behind it.

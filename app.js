@@ -40,6 +40,8 @@ const byline = (item) => `${item.maker}, ${item.year}`;
 function photo(p, lazy) {
   const img = el('img', { alt: p.alt, width: p.width, height: p.height });
   if (lazy) img.loading = 'lazy';
+  if (p.crop) { img.style.objectFit = 'cover'; img.style.objectPosition = p.crop; }
+  if (p.backdrop) img.style.background = p.backdrop;
   img.src = `photos/${p.file}`;
   return img;
 }
@@ -63,7 +65,7 @@ function work(item) {
   const moreText = item.ebay ? 'Details and where to buy' : 'Details';
   const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: moreText });
   more.setAttribute('aria-label', `${moreText}: ${item.name}`);
-  return el('article', { className: 'work', id: `work-${item.id}` },
+  return el('article', { className: item.categories.includes('figures') ? 'work figure' : 'work', id: `work-${item.id}` },
     el('div', { className: 'hang' }, frame),
     el('div', { className: 'label' },
       el('h3', { textContent: item.name }),
@@ -105,13 +107,17 @@ function openFromHash() {
   if (item) openViewer(item);
 }
 
+// What the checkboxes under each category leave on the wall.
+const KEEP = {
+  comics: (i) => (!$('standards').checked || i.standard) && (!$('variants').checked || i.variant),
+  cards: (i) => !($('no-duplicates').checked && i.duplicate) && !($('no-heroclix').checked && i.heroclix) && ($('sketches').checked || !i.sketch),
+};
+
 function render() {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', String(b.dataset.key === category));
-  const hasVariants = category === 'comics' && items.some((i) => i.variant);
-  $('variant-toggle').hidden = !hasVariants;
-  const hideSketches = category === 'cards' && !$('sketches').checked;
-  $('sketch-toggle').hidden = category !== 'cards';
-  shown = items.filter((i) => inCategory(i, category) && (!hasVariants || !$('variants').checked || i.variant) && !(hideSketches && i.sketch));
+  $('cover-toggles').hidden = category !== 'comics';
+  $('card-toggles').hidden = category !== 'cards';
+  shown = items.filter((i) => inCategory(i, category) && (!KEEP[category] || KEEP[category](i)));
   const years = Map.groupBy ? Map.groupBy(shown, (i) => i.year.slice(0, 4))
     : shown.reduce((m, i) => m.set(i.year.slice(0, 4), [...(m.get(i.year.slice(0, 4)) || []), i]), new Map());
   $('walls').replaceChildren(...(shown.length
@@ -147,8 +153,11 @@ function showActiveFilter() {
 }
 
 $('foot-disclosure').textContent = EBAY_DISCLOSURE;
-$('variants').addEventListener('change', render);
-$('sketches').addEventListener('change', render);
+// A cover is standard or a variant, so ticking one box clears the other.
+for (const [id, other] of [['standards', 'variants'], ['variants', 'standards']]) {
+  $(id).addEventListener('change', () => { if ($(id).checked) $(other).checked = false; render(); });
+}
+for (const id of ['no-duplicates', 'no-heroclix', 'sketches']) $(id).addEventListener('change', render);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 $('viewer-close').addEventListener('click', () => $('viewer').close());

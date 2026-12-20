@@ -19,7 +19,8 @@
         "width": 1054,
         "height": 1600
       }
-    ]
+    ],
+    "standard": true
   },
   {
     "id": "secret-wars-2-ribic",
@@ -110,7 +111,8 @@
         "width": 930,
         "height": 1430
       }
-    ]
+    ],
+    "standard": true
   },
   {
     "id": "secret-wars-4-second",
@@ -162,7 +164,8 @@
         "width": 842,
         "height": 1280
       }
-    ]
+    ],
+    "standard": true
   },
   {
     "id": "secret-wars-7",
@@ -184,7 +187,8 @@
         "width": 900,
         "height": 1366
       }
-    ]
+    ],
+    "standard": true
   },
   {
     "id": "secret-wars-7-second",
@@ -252,7 +256,8 @@
         "width": 1031,
         "height": 1566
       }
-    ]
+    ],
+    "standard": true
   },
   {
     "id": "secret-wars-9-second",
@@ -333,7 +338,8 @@
         "width": 716,
         "height": 1004
       }
-    ]
+    ],
+    "duplicate": true
   },
   {
     "id": "heroclix-061",
@@ -377,7 +383,8 @@
         "width": 736,
         "height": 1044
       }
-    ]
+    ],
+    "heroclix": true
   },
   {
     "id": "funko-591",
@@ -422,7 +429,8 @@
         "height": 1400
       }
     ],
-    "rarity": "Common"
+    "rarity": "Common",
+    "duplicate": true
   },
   {
     "id": "dice-masters-69",
@@ -445,7 +453,8 @@
         "height": 1400
       }
     ],
-    "rarity": "Uncommon"
+    "rarity": "Uncommon",
+    "duplicate": true
   },
   {
     "id": "dice-masters-109",
@@ -468,7 +477,8 @@
         "height": 1400
       }
     ],
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "duplicate": true
   },
   {
     "id": "dice-masters-140",
@@ -939,7 +949,8 @@
         "caption": "Pop Mart’s picture",
         "alt": "Small cartoon-style figure of God Emperor Doom in a white cloak, holding a skull and spine",
         "width": 749,
-        "height": 864
+        "height": 864,
+        "crop": "74% 50%"
       }
     ]
   },
@@ -960,7 +971,8 @@
         "caption": "Hasbro’s picture, unmasked",
         "alt": "Marvel Legends figure in white robes and dark armour, unmasked and leaning on a sword",
         "width": 704,
-        "height": 1024
+        "height": 1024,
+        "backdrop": "#000"
       }
     ]
   }
