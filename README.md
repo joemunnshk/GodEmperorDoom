@@ -22,7 +22,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `note` | A sentence or two about the piece and how he looks in it |
 | `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
 | `credit` | Photo credit |
-| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall |
+| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `upright`: a copy of the photo turned a quarter turn anticlockwise. That copy hangs on the wall, with a Rotate button |
 
 Items hang two to a row, on one wall per release year, taken from the first four digits of `year`. Crop photos to the item, since each one is framed.
 Link to a piece with its id, as in `#anthology-90`.

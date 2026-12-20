@@ -42,9 +42,21 @@ function photo(p, lazy) {
   return img;
 }
 
+// A landscape card hangs on its side to fill the frame. This turns the frame so it reads the right way up.
+function rotateButton(item, frame) {
+  const b = el('button', { type: 'button', className: 'rotate' });
+  b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 1.8v3h-3"/></svg>Rotate';
+  b.setAttribute('aria-label', `Rotate ${item.name}`);
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => b.setAttribute('aria-pressed', String(frame.classList.toggle('turned'))));
+  return b;
+}
+
 function work(item) {
   const open = () => openViewer(item);
-  const frame = el('button', { type: 'button', className: 'frame', onclick: open }, photo(item.photos[0], true));
+  const [first] = item.photos;
+  const front = first.upright ? { ...first, file: first.upright, width: first.height, height: first.width } : first;
+  const frame = el('button', { type: 'button', className: 'frame', onclick: open }, photo(front, true));
   frame.setAttribute('aria-label', `View ${item.name}`);
   const moreText = item.ebay ? 'Details and where to buy' : 'Details';
   const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: moreText });
@@ -56,7 +68,7 @@ function work(item) {
       el('p', { className: 'by', textContent: byline(item) }),
       el('p', { className: 'by', textContent: kinds(item) }),
       el('p', { className: 'note', textContent: item.note }),
-      more));
+      el('div', { className: 'actions' }, more, first.upright && rotateButton(item, frame))));
 }
 
 function wall(pieces) {
@@ -256,7 +268,8 @@ if (document.documentElement.classList.contains('doors-shut')) {
   window.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'Escape') skip(); });
 }
 
-fetch('data/items.json')
+// Always ask for the newest list, so an update never shows half old and half new.
+fetch('data/items.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`items.json: ${r.status}`); return r.json(); })
   .then((data) => { items = data; buildFilters(); render(); showActiveFilter(); openFromHash(); })
   .catch((err) => {
