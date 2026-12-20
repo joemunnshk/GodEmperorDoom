@@ -3,49 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>God Emperor Doom: a catalogue of collectibles</title>
+<title>God Emperor Doom: the gallery</title>
 <meta name="description" content="Cards, comics, figures and art of God Emperor Doom, the white-robed Doom from Marvel's Secret Wars (2015), with a note on how each one was identified.">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#f6f5f9">
 <link rel="canonical" href="https://joemunnshk.github.io/GodEmperorDoom/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="God Emperor Doom: a catalogue of collectibles">
+<meta property="og:title" content="God Emperor Doom: the gallery">
 <meta property="og:description" content="The white-robed Doom from Secret Wars (2015), and how each piece was identified.">
 <meta property="og:url" content="https://joemunnshk.github.io/GodEmperorDoom/">
-<meta property="og:image" content="https://joemunnshk.github.io/GodEmperorDoom/photos/panini-c34-brazil.jpg">
+<meta property="og:image" content="https://joemunnshk.github.io/GodEmperorDoom/photos/anthology-90.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-<a class="skip-link" href="#items">Skip to the catalogue</a>
-<header class="site-header">
-  <div class="masthead-row">
-    <h1>God Emperor Doom</h1>
-    <p class="subtitle">A catalogue of collectibles showing the white-robed Doom of Secret Wars (2015), and how we know each one is him.</p>
+<a class="skip-link" href="#gallery">Skip to the collection</a>
+<header class="entrance" id="entrance">
+  <h1 class="sr-only">God Emperor Doom</h1>
+  <p class="over foil" aria-hidden="true">God Emperor</p>
+  <div class="spire">
+    <span class="half left foil" aria-hidden="true">Do</span>
+    <a class="frame" href="#anthology-90"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></a>
+    <span class="half right foil" aria-hidden="true">om</span>
   </div>
+  <p class="intro">Collectibles of the white-robed Doom who ruled Battleworld in Secret Wars (2015), and how we know each one is him.</p>
 </header>
-<main>
-  <div class="toolbar">
-    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-    <label class="variant-toggle" id="variant-toggle" hidden><input type="checkbox" id="variants"> Variant covers only</label>
-  </div>
+<main id="gallery" tabindex="-1">
+  <nav class="filters" id="filters" aria-label="Filter by category"></nav>
+  <label class="variant-toggle" id="variant-toggle" hidden><input type="checkbox" id="variants"> Variant covers only</label>
   <p class="sr-only" id="status" role="status"></p>
-  <div class="item-grid" id="items" tabindex="-1"></div>
-  <noscript><p class="empty">This catalogue needs JavaScript to list its items.</p></noscript>
+  <div id="walls"></div>
+  <noscript><p class="empty">This gallery needs JavaScript to show the collection.</p></noscript>
 </main>
-<footer class="site-foot">
+<footer>
   <p id="foot-disclosure"></p>
-  <p>Unofficial. Not affiliated with Marvel. Photo credits are on each item.</p>
+  <p>Unofficial. Not affiliated with Marvel. Photo credits are with each piece.</p>
 </footer>
 <dialog id="viewer" aria-labelledby="viewer-title">
-  <div class="viewer-head">
-    <h2 id="viewer-title"></h2>
-    <button type="button" class="pill" id="viewer-close">Close</button>
+  <div class="viewer-bar">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="viewer-close">Close</button>
   </div>
-  <div class="viewer-photos" id="viewer-photos"></div>
+  <div class="viewer-body">
+    <div class="viewer-photos" id="viewer-photos"></div>
+    <div class="plaque" id="plaque"></div>
+  </div>
 </dialog>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

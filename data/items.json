@@ -17,8 +17,8 @@
         "file": "panini-c34-brazil.jpg",
         "caption": "Front",
         "alt": "Front of the Brazilian C34: Doom’s metal mask in a torn pale hood",
-        "width": 731,
-        "height": 1062
+        "width": 723,
+        "height": 1042
       },
       {
         "file": "panini-c34-brazil-back.jpg",
@@ -47,15 +47,15 @@
         "file": "panini-c34-europe.jpg",
         "caption": "Front",
         "alt": "Front of the European C34 on a wooden table, with the same Doom mask",
-        "width": 688,
-        "height": 923
+        "width": 582,
+        "height": 832
       },
       {
         "file": "panini-c34-europe-back.jpg",
         "caption": "Back, “Made in Italy”",
         "alt": "Back of the European C34, headed Sticker Collection Trading Cards",
-        "width": 772,
-        "height": 1067
+        "width": 716,
+        "height": 1004
       }
     ]
   },
@@ -204,8 +204,8 @@
         "file": "sajad-shah-50.jpg",
         "caption": "Colour cover, 44/50",
         "alt": "Colour cover in a CGC 9.8 slab: Doom in a fur-trimmed cloak holding up a glowing green skull",
-        "width": 952,
-        "height": 1260
+        "width": 736,
+        "height": 1156
       }
     ]
   },
@@ -227,8 +227,8 @@
         "file": "sajad-shah-10.jpg",
         "caption": "Foil sketch edition, 3/10",
         "alt": "Foil sketch edition in a CGC 9.8 slab: line art of Doom holding a skull",
-        "width": 952,
-        "height": 1260
+        "width": 738,
+        "height": 1158
       }
     ]
   },
@@ -250,8 +250,8 @@
         "file": "sajad-shah-nycc-15.jpg",
         "caption": "NYCC exclusive, 11/15",
         "alt": "NYCC exclusive in a bag: black and white line art of Doom holding a skull",
-        "width": 952,
-        "height": 1260
+        "width": 812,
+        "height": 1080
       }
     ]
   },
@@ -304,15 +304,15 @@
         "file": "flair-cf6.jpg",
         "caption": "Front",
         "alt": "Sparkling Flair card of God Emperor Doom in a pale hood and cloak at sunset",
-        "width": 1100,
-        "height": 872
+        "width": 1132,
+        "height": 800
       },
       {
         "file": "flair-cf6-back.jpg",
         "caption": "Back",
         "alt": "Back of CF6, headed Canonical Blasts, God Emperor Doom",
-        "width": 1100,
-        "height": 825
+        "width": 1143,
+        "height": 904
       }
     ]
   },
@@ -334,15 +334,15 @@
         "file": "flairium-ft-48.jpg",
         "caption": "Front",
         "alt": "Hooded Doom lifting Thanos’s skull and spine against flames",
-        "width": 962,
-        "height": 1300
+        "width": 926,
+        "height": 1232
       },
       {
         "file": "flairium-ft-48-back.jpg",
         "caption": "Back",
         "alt": "Back of FT-48, which names God Emperor Doom and shows the cover of Secret Wars 8",
-        "width": 1100,
-        "height": 814
+        "width": 1206,
+        "height": 900
       }
     ]
   },
@@ -364,8 +364,8 @@
         "file": "sketch-andy-tiu.jpg",
         "caption": "PSA 4",
         "alt": "PSA 4 sketch card by Andy Tiu of Doom in a white hood",
-        "width": 924,
-        "height": 1300
+        "width": 822,
+        "height": 1208
       }
     ]
   },
@@ -387,8 +387,8 @@
         "file": "sketch-ian-sateikis.jpg",
         "caption": "PSA 8",
         "alt": "PSA 8 sketch card by Ian M. Sateikis of Doom in a pale hood on orange",
-        "width": 792,
-        "height": 1300
+        "width": 746,
+        "height": 1262
       }
     ]
   },
@@ -479,15 +479,15 @@
         "file": "anthology-90.jpg",
         "caption": "Front",
         "alt": "Doom in white robes reaching forward, titled Secret Wars",
-        "width": 950,
-        "height": 1300
+        "width": 864,
+        "height": 1238
       },
       {
         "file": "anthology-90-back.jpg",
         "caption": "Back",
         "alt": "Back of Anthology card 90 with Doom on his throne",
-        "width": 961,
-        "height": 1300
+        "width": 894,
+        "height": 1198
       }
     ]
   },
@@ -532,15 +532,15 @@
         "file": "topps-chrome-tb-12.jpg",
         "caption": "Front",
         "alt": "Topps Chrome card headed The Beyond: Doom in a pale hood raising one hand",
-        "width": 964,
-        "height": 1300
+        "width": 908,
+        "height": 1198
       },
       {
         "file": "topps-chrome-tb-12-back.jpg",
         "caption": "Back",
         "alt": "Back of TB-12, naming Doctor Doom",
-        "width": 1031,
-        "height": 1300
+        "width": 952,
+        "height": 1244
       }
     ]
   }

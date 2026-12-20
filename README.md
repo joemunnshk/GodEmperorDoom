@@ -16,11 +16,17 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `year` | Release year, as text |
 | `maker` | Manufacturer or publisher |
 | `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `lego`, `statues`, `vinyl`, `minis`, `art`, `cosplay` |
-| `variant` | `true` on a variant cover. Adds the tag, and a "Variant covers only" box under Comics |
+| `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics |
 | `name`, `detail` | Title and one line about it |
 | `evidence`, `note` | How we know it is God Emperor Doom, as a short label and a sentence or two |
 | `ebay` | Search words for the eBay link |
 | `credit` | Photo credit |
-| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the tile |
+| `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall |
 
-The look follows `DESIGN.md` in joemunnshk/FRC.
+Items hang on one wall per release year, taken from the first four digits of `year`. Crop photos to the item, since each one is framed.
+Link to a piece with its id, as in `#anthology-90`.
+
+## The look
+
+A white marble gallery with gold leaf: Cinzel for titles and years, Hanken Grotesk for everything else. Gold is for the title, frames, evidence labels and the eBay button.
+When you change `styles.css` or `app.js`, raise the `?v=` number in `index.html` so visitors get the new copy.
