@@ -1,10 +1,9 @@
 const CATEGORIES = [
   ['cards', 'Cards'],
   ['stickers', 'Stickers'],
-  ['comics', 'Comics'],
+  ['comics', 'Comics/books'],
   // Every figure: action figures, LEGO, statues, busts, vinyl and game miniatures.
   ['figures', 'Figures'],
-  ['art', 'Art'],
   ['cosplay', 'Cosplay'],
 ];
 const LABEL = Object.fromEntries(CATEGORIES);
@@ -28,6 +27,7 @@ let items = [];
 // The gallery opens on Cards. ?category=all shows everything.
 const HOME = 'cards';
 let category = new URLSearchParams(location.search).get('category');
+if (category === 'art') category = 'comics'; // old links
 if (category !== 'all' && !LABEL[category]) category = HOME;
 
 let shown = [];

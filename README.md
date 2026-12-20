@@ -15,8 +15,8 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `id` | Unique, lowercase with hyphens |
 | `year` | Release year, as text |
 | `maker` | Manufacturer or publisher |
-| `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `art`, `cosplay`. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
-| `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics |
+| `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `cosplay`. `comics` shows as Comics/books and includes sketchbooks. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
+| `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics/books |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
 | `rarity` | Optional, such as `Super rare`. Shown next to the category |
 | `name`, `detail` | Title and one line about it |
