@@ -149,6 +149,52 @@
     ]
   },
   {
+    "id": "secret-wars-5",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "name": "Secret Wars #5",
+    "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 12 August 2015.",
+    "evidence": "From the story",
+    "note": "Molecule Man’s face tears away to show Doom’s mask. The hood is dark green here, not white. We count it because this issue tells how Doom took the Beyonders’ power.",
+    "ebay": "Secret Wars 5 2015 Hickman Ross",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-5.jpg",
+        "caption": "Cover A",
+        "alt": "Alex Ross cover for Secret Wars 5: a face tearing apart to reveal Doom’s metal mask",
+        "width": 842,
+        "height": 1280
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-7",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "name": "Secret Wars #7",
+    "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 11 November 2015.",
+    "evidence": "On the cover",
+    "note": "A giant Doom in a pale hood looms over the heroes attacking him.",
+    "ebay": "Secret Wars 7 2015 Hickman Ross",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-7.jpg",
+        "caption": "Cover A",
+        "alt": "Alex Ross cover for Secret Wars 7: a giant hooded Doom fighting a crowd of heroes",
+        "width": 900,
+        "height": 1366
+      }
+    ]
+  },
+  {
     "id": "secret-wars-7-second",
     "year": "2015",
     "maker": "Marvel Comics",
@@ -193,6 +239,29 @@
         "alt": "Tomm Coker cover for Secret Wars 8: black and white close-up of Doom’s mask with orange eyes",
         "width": 900,
         "height": 1366
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-9",
+    "year": "2016",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "name": "Secret Wars #9",
+    "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 13 January 2016.",
+    "evidence": "On the cover",
+    "note": "The last issue. Doom, in white with his hood up, trades punches with Reed Richards.",
+    "ebay": "Secret Wars 9 Hickman Ross",
+    "credit": "Marvel, via Marvel Database",
+    "photos": [
+      {
+        "file": "secret-wars-9.jpg",
+        "caption": "Cover A",
+        "alt": "Alex Ross cover for Secret Wars 9: Doom and Reed Richards, both in white, punching each other",
+        "width": 1031,
+        "height": 1566
       }
     ]
   },
