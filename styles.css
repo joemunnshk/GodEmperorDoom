@@ -9,6 +9,7 @@
   --leaf: linear-gradient(105deg, #7a4c08 0%, #b67a1c 14%, #e0ac4a 24%, #a96c12 36%, #8a570b 50%, #c98f2e 62%, #edc46c 70%, #a96c12 82%, #7a4c08 100%);
   --moulding: linear-gradient(135deg, #8a5a12, #f0cb78 20%, #b47a1e 42%, #ffe7a8 54%, #a2670f 74%, #e2b357 90%, #8a5a12) 1;
   --display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --plate: 'Cormorant Garamond', Garamond, Georgia, serif;
   --sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
   /* The tile joins top to bottom, so one slab runs down the whole page. */
   --marble: var(--wall) url(marble.webp?v=2) center top / max(100%, 1500px) auto repeat-y;
@@ -111,7 +112,10 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .label h3, .screening h2 { color: inherit; font: 600 1.3rem/1.3 var(--display); text-wrap: balance; }
 .by { margin-top: 0.15rem; font-size: 0.95rem; }
 .note { margin-top: 0.85rem; font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; }
-.label .note { text-wrap: balance; }
+/* Cormorant has fine strokes, so it is set heavier and larger than the text it replaced. */
+.label .by, .label .note, .label .more, .label .rotate { font-family: var(--plate); font-weight: 600; font-size: 1.15rem; font-variant-numeric: lining-nums; }
+.label .by { line-height: 1.35; }
+.label .note { line-height: 1.35; text-wrap: balance; }
 .more { padding: 0.5rem 0; border: 0; background: none; color: inherit; font: 500 0.95rem/1.4 var(--sans); text-shadow: inherit; text-decoration: underline; text-decoration-color: #e6c67e; text-underline-offset: 0.3em; cursor: pointer; transition: color var(--ease); }
 .more:hover { color: #fff; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; margin-top: auto; padding-top: 0.6rem; }
