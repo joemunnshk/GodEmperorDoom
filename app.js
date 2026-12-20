@@ -51,7 +51,7 @@ function work(item) {
   frame.setAttribute('aria-label', `View ${item.name}`);
   const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: 'Details and where to buy' });
   more.setAttribute('aria-label', `Details and where to buy: ${item.name}`);
-  return el('article', { className: item.photos[0].width < 330 ? 'work is-small' : 'work', id: `work-${item.id}` },
+  return el('article', { className: 'work', id: `work-${item.id}` },
     el('div', { className: 'hang' }, frame),
     el('div', { className: 'label' },
       el('h3', { textContent: item.name }),
@@ -62,15 +62,10 @@ function work(item) {
       more));
 }
 
-// Fewer pieces on a wall means each one hangs larger.
-const widthFor = (n) => (n <= 2 ? 460 : n === 4 ? 270 : 350);
-
 function wall(pieces) {
   const years = new Set(pieces.map((i) => i.year));
   const heading = years.size === 1 ? pieces[0].year : pieces[0].year.slice(0, 4);
-  const row = el('div', { className: 'row' }, ...pieces.map(work));
-  row.style.setProperty('--w', `${widthFor(pieces.length)}px`);
-  return el('section', { className: 'wall' }, el('h2', { textContent: heading }), row);
+  return el('section', { className: 'wall' }, el('h2', { textContent: heading }), el('div', { className: 'row' }, ...pieces.map(work)));
 }
 
 function openViewer(item) {
@@ -104,7 +99,9 @@ function render() {
   for (const b of $('filters').children) b.setAttribute('aria-pressed', String(b.dataset.key === category));
   const hasVariants = category === 'comics' && items.some((i) => i.variant);
   $('variant-toggle').hidden = !hasVariants;
-  shown = items.filter((i) => inCategory(i, category) && (!hasVariants || !$('variants').checked || i.variant));
+  const hideSketches = category === 'cards' && !$('sketches').checked;
+  $('sketch-toggle').hidden = category !== 'cards';
+  shown = items.filter((i) => inCategory(i, category) && (!hasVariants || !$('variants').checked || i.variant) && !(hideSketches && i.sketch));
   const years = Map.groupBy ? Map.groupBy(shown, (i) => i.year.slice(0, 4))
     : shown.reduce((m, i) => m.set(i.year.slice(0, 4), [...(m.get(i.year.slice(0, 4)) || []), i]), new Map());
   $('walls').replaceChildren(...(shown.length
@@ -137,6 +134,7 @@ function showActiveFilter() {
 
 $('foot-disclosure').textContent = EBAY_DISCLOSURE;
 $('variants').addEventListener('change', render);
+$('sketches').addEventListener('change', render);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 $('viewer-close').addEventListener('click', () => $('viewer').close());

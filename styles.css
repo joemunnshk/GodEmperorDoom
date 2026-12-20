@@ -10,10 +10,12 @@
   --moulding: linear-gradient(135deg, #8a5a12, #f0cb78 20%, #b47a1e 42%, #ffe7a8 54%, #a2670f 74%, #e2b357 90%, #8a5a12) 1;
   --display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  /* The tile joins top to bottom, so one slab runs down the whole page. */
+  --marble: var(--wall) url(marble.webp?v=2) center top / max(100%, 1500px) auto repeat-y;
   --ease: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   font: 400 1rem/1.6 var(--sans);
   color: var(--ink-soft);
-  background: var(--wall);
+  background: var(--marble);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
 }
@@ -44,7 +46,6 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .entrance {
   min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: clamp(1.25rem, 3.2svh, 2.25rem);
   padding: 2.5rem 1.25rem; overflow: hidden; text-align: center;
-  background: linear-gradient(transparent 78%, var(--wall)), url(marble.webp) center / cover;
 }
 .foil { color: #9a6410; background: var(--leaf) var(--sheen, 30%) 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .over { font: 500 clamp(1.5rem, 3.4vw, 3rem)/1.1 var(--display); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; }
@@ -71,13 +72,15 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 /* One wall per year. Pieces hang with their centres level, as in a gallery. */
 .wall { padding: clamp(4.5rem, 10vw, 8.5rem) 1.25rem 0; }
 .wall > h2 { text-align: center; font: 400 clamp(2.6rem, 6vw, 4.75rem)/1 var(--display); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(3.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 5.5rem); max-width: 1480px; margin: 0 auto; }
-.work { width: min(100%, var(--w)); display: grid; grid-template-rows: auto 1fr; scroll-margin-top: 2rem; }
-.hang { display: grid; place-items: center; min-height: calc(var(--w) * 1.62); }
+/* Two to a row. An odd last piece hangs alone in the middle. */
+.row { --gap: clamp(2rem, 7vw, 7rem); display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: center; gap: 0 var(--gap); }
+.work { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; padding-bottom: clamp(4rem, 8vw, 7rem); scroll-margin-top: 2rem; }
+.work:last-child { padding-bottom: 0; }
+.work:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(100%, 480px, calc(50% - var(--gap) / 2)); }
+.hang { display: grid; place-items: center; }
 .hang .frame { width: 100%; padding: var(--mat, 14px); border-radius: 0; font: inherit; }
-/* Small source photos hang at a small size so they stay sharp. */
-.work.is-small .frame { width: min(100%, 270px); }
-.label { padding-top: 1.75rem; }
+/* A printed wall card, so the words never sit on a vein. */
+.label { align-self: start; margin-top: 2rem; padding: 1.25rem 1.4rem 0.9rem; background: var(--paper); border: 1px solid var(--line); }
 .label h3 { font: 600 1.12rem/1.35 var(--sans); letter-spacing: -0.005em; text-wrap: balance; }
 .by { font-size: 0.95rem; }
 .evidence { margin-top: 0.85rem; color: var(--gold-text); font-weight: 600; font-size: 0.95rem; }
@@ -86,10 +89,10 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .more:hover { color: var(--gold-text); }
 .empty { padding: 7rem 1.25rem; text-align: center; font-size: 1.1rem; }
 
-footer { display: grid; gap: 0.25rem; margin-top: clamp(6rem, 12vw, 10rem); padding: 4rem 1.25rem 3rem; text-align: center; font-size: 0.9rem; color: var(--ink); background: linear-gradient(var(--wall), transparent 45%), url(marble.webp) center bottom / cover; }
+footer { display: grid; gap: 0.25rem; margin-top: clamp(6rem, 12vw, 10rem); padding: 4rem 1.25rem 3rem; text-align: center; font-size: 0.9rem; color: var(--ink); }
 
 /* Private view */
-dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wall); color: var(--ink-soft); }
+dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--marble); background-attachment: local; color: var(--ink-soft); }
 html:has(dialog[open]) { overflow: hidden; }
 .viewer-bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 0.5rem; padding: 0.85rem clamp(1rem, 4vw, 3rem); background: var(--wall); border-bottom: 1px solid var(--line); }
 .viewer-bar button { min-height: 2.5rem; padding: 0 1.1rem; border: 1px solid #8d869e; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem var(--sans); cursor: pointer; transition: border-color var(--ease), color var(--ease); }
@@ -99,8 +102,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .viewer-photos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem; }
 .viewer-photos figure { display: grid; gap: 0.9rem; text-align: center; font-size: 0.95rem; }
 .viewer-photos .frame { cursor: default; transform: none; width: fit-content; margin-inline: auto; }
-.viewer-photos img { width: auto; max-width: 100%; max-height: 68dvh; }
-.plaque { align-self: start; position: sticky; top: 7rem; }
+.viewer-photos img { width: auto; max-width: 100%; max-height: 60dvh; }
+.plaque { align-self: start; position: sticky; top: 6rem; padding: clamp(1.25rem, 2.2vw, 2rem); background: var(--paper); border: 1px solid var(--line); }
 .plaque h2 { font: 500 clamp(1.7rem, 2.6vw, 2.3rem)/1.18 var(--display); margin-bottom: 0.6rem; text-wrap: balance; }
 .plaque .detail { margin-top: 1rem; color: var(--ink); }
 .buy { display: inline-block; margin-top: 1.75rem; padding: 0.8rem 1.6rem; border-radius: 2px; background: linear-gradient(105deg, #dba440, #f3d084 45%, #d79d36); color: #241700; font-weight: 600; text-decoration: none; transition: filter var(--ease), transform var(--ease); }
@@ -123,8 +126,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .intro { font-size: 1rem; }
   .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 1.5rem; }
   .filters button { flex: none; }
-  .hang { min-height: 0; }
-  .work { width: min(100%, 330px); }
+  .row { grid-template-columns: minmax(0, 340px); }
+  .work:last-child:nth-child(odd) { width: 100%; }
 }
 /* Typing "doom": the lights go out and the name lands a letter at a time. */
 .egg { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; pointer-events: none; color: #f3e3bd; background: radial-gradient(circle at 50% 45%, #2b2440, #08070c 70%); text-align: center; }

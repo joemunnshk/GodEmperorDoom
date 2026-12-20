@@ -64,29 +64,44 @@
     "year": "2020",
     "maker": "WizKids",
     "categories": [
-      "minis",
-      "cards"
+      "minis"
     ],
-    "name": "HeroClix Fantastic Four #061",
-    "detail": "Figure and character card, released 22 July 2020.",
-    "evidence": "Named on the card",
-    "note": "The card and the figure’s base both print “God Emperor Doom”. It is the first card we found that names him, and he is in white robes.",
+    "name": "HeroClix Fantastic Four #061 figure",
+    "detail": "Painted miniature on a dial base, released 22 July 2020. Sold together with its character card.",
+    "evidence": "Named on the base",
+    "note": "The base prints “God Emperor Doom”. He wears the white robes, with gold energy at his hands and feet.",
     "ebay": "HeroClix \"God Emperor Doom\"",
-    "credit": "Majestix, eBay",
+    "credit": "mrbrave1, eBay listing 373298893658",
     "photos": [
       {
         "file": "heroclix-061.jpg",
-        "caption": "Figure with its card",
-        "alt": "The white-robed God Emperor Doom figure standing beside its character card",
-        "width": 1100,
-        "height": 987
-      },
+        "caption": "Figure",
+        "alt": "HeroClix figure of God Emperor Doom in flowing white robes, gold energy around both fists",
+        "width": 865,
+        "height": 1050
+      }
+    ]
+  },
+  {
+    "id": "heroclix-061-card",
+    "year": "2020",
+    "maker": "WizKids",
+    "categories": [
+      "cards"
+    ],
+    "name": "HeroClix Fantastic Four #061 card",
+    "detail": "Character card for the figure, released 22 July 2020. Sold together with the figure.",
+    "evidence": "Named on the card",
+    "note": "The first card we found that names him: “God Emperor Doom” is the title. One of its powers is called God of Battleworld.",
+    "ebay": "HeroClix \"God Emperor Doom\"",
+    "credit": "mrbrave1, eBay listing 373298893658",
+    "photos": [
       {
         "file": "heroclix-061-card.jpg",
-        "caption": "Character card",
-        "alt": "HeroClix character card titled God Emperor Doom, number 061",
-        "width": 880,
-        "height": 833
+        "caption": "Front",
+        "alt": "HeroClix character card titled God Emperor Doom, number 061, with a portrait of him in a white hood",
+        "width": 736,
+        "height": 1044
       }
     ]
   },
@@ -103,14 +118,14 @@
     "evidence": "Named on the card",
     "note": "“God Emperor Doom” is printed across the top. All four Dice Masters cards share this picture of him on his throne.",
     "ebay": "Dice Masters God Emperor Doom",
-    "credit": "dmunited.eu",
+    "credit": "eBay listing 316997796011",
     "photos": [
       {
         "file": "dice-masters-29.jpg",
         "caption": "Front",
         "alt": "Dice Masters card: God Emperor Doom, Harnessing the Beyonders, hooded on a red throne",
-        "width": 319,
-        "height": 447
+        "width": 1000,
+        "height": 1400
       }
     ]
   },
@@ -127,14 +142,14 @@
     "evidence": "Named on the card",
     "note": "“God Emperor Doom” is printed across the top. All four Dice Masters cards share this picture of him on his throne.",
     "ebay": "Dice Masters God Emperor Doom",
-    "credit": "dmunited.eu",
+    "credit": "eBay listing 316997796011",
     "photos": [
       {
         "file": "dice-masters-69.jpg",
         "caption": "Front",
         "alt": "Dice Masters card: God Emperor Doom, Singular Flaw, hooded on a red throne",
-        "width": 325,
-        "height": 449
+        "width": 1000,
+        "height": 1400
       }
     ]
   },
@@ -151,14 +166,14 @@
     "evidence": "Named on the card",
     "note": "“God Emperor Doom” is printed across the top. All four Dice Masters cards share this picture of him on his throne.",
     "ebay": "Dice Masters God Emperor Doom",
-    "credit": "dmunited.eu",
+    "credit": "eBay listing 316997796011",
     "photos": [
       {
         "file": "dice-masters-109.jpg",
         "caption": "Front",
         "alt": "Dice Masters card: God Emperor Doom, Rabum Alal, hooded on a red throne",
-        "width": 375,
-        "height": 525
+        "width": 1000,
+        "height": 1400
       }
     ]
   },
@@ -175,14 +190,14 @@
     "evidence": "Named on the card",
     "note": "“God Emperor Doom” is printed across the top. All four Dice Masters cards share this picture of him on his throne.",
     "ebay": "Dice Masters God Emperor Doom",
-    "credit": "dmunited.eu",
+    "credit": "eBay listing 317001821529",
     "photos": [
       {
         "file": "dice-masters-140.jpg",
         "caption": "Front",
         "alt": "Dice Masters card: God Emperor Doom, Destroyer of Worlds, hooded on a red throne",
-        "width": 397,
-        "height": 553
+        "width": 1000,
+        "height": 1400
       }
     ]
   },
@@ -194,7 +209,7 @@
       "art"
     ],
     "name": "Sajad Shah Sketchbook, colour /50",
-    "detail": "Art book with a Sajad Shah cover, numbered to 50. This copy is 44/50, signed, CGC 9.8.",
+    "detail": "Art book with a Sajad Shah cover, numbered to 50. This copy is 44/50, signed, CGC 9.8, cert 2721157004.",
     "evidence": "Named by sellers",
     "note": "The book does not name him on the cover, and the CGC label does not either. Sellers list it as God Emperor Doom, shown raising a skull.",
     "ebay": "Sajad Shah Sketchbook Doom",
@@ -204,8 +219,8 @@
         "file": "sajad-shah-50.jpg",
         "caption": "Colour cover, 44/50",
         "alt": "Colour cover in a CGC 9.8 slab: Doom in a fur-trimmed cloak holding up a glowing green skull",
-        "width": 736,
-        "height": 1156
+        "width": 930,
+        "height": 1480
       }
     ]
   },
@@ -217,7 +232,7 @@
       "art"
     ],
     "name": "Sajad Shah Sketchbook, foil sketch /10",
-    "detail": "Foil sketch edition, numbered to 10. This copy is 3/10, signed with a sketch, CGC 9.8.",
+    "detail": "Foil sketch edition, numbered to 10. This copy is 3/10, signed with a sketch, CGC 9.8, cert 4384884017.",
     "evidence": "Named by sellers",
     "note": "The same cover drawing in line art on foil. His name comes from the sellers, not from the book or the CGC label.",
     "ebay": "Sajad Shah Sketchbook Doom foil",
@@ -227,8 +242,8 @@
         "file": "sajad-shah-10.jpg",
         "caption": "Foil sketch edition, 3/10",
         "alt": "Foil sketch edition in a CGC 9.8 slab: line art of Doom holding a skull",
-        "width": 738,
-        "height": 1158
+        "width": 930,
+        "height": 1490
       }
     ]
   },
@@ -354,20 +369,28 @@
       "cards"
     ],
     "name": "Sketch card by Andy Tiu",
-    "detail": "One of a kind, hand-drawn. Graded PSA 4.",
+    "detail": "One of a kind, hand-drawn. Graded PSA 4, cert 153677035.",
     "evidence": "Named by PSA",
     "note": "The PSA label says “God Emperor Doom”. The card itself does not print his name, but he wears the white hood and robes.",
     "ebay": "\"Andy Tiu\" Doom sketch",
-    "credit": "rileysportscollection, eBay",
+    "credit": "PSA",
     "photos": [
       {
         "file": "sketch-andy-tiu.jpg",
         "caption": "PSA 4",
         "alt": "PSA 4 sketch card by Andy Tiu of Doom in a white hood",
-        "width": 822,
-        "height": 1208
+        "width": 964,
+        "height": 1600
+      },
+      {
+        "file": "sketch-andy-tiu-back.jpg",
+        "caption": "Back, signed Andy Tiu",
+        "alt": "Back of the PSA 4 slab, with Andy Tiu’s signature on the sketch card",
+        "width": 953,
+        "height": 1600
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "sketch-ian-sateikis",
@@ -377,20 +400,28 @@
       "cards"
     ],
     "name": "Sketch card by Ian M. Sateikis",
-    "detail": "One of a kind, hand-drawn. Graded PSA 8.",
+    "detail": "One of a kind, hand-drawn. Graded PSA 8, cert 158981907.",
     "evidence": "Named by PSA",
     "note": "The PSA label says “God Emperor Doom”. The card itself does not print his name.",
     "ebay": "Sateikis Doom sketch",
-    "credit": "proforceinternational, eBay",
+    "credit": "PSA",
     "photos": [
       {
         "file": "sketch-ian-sateikis.jpg",
         "caption": "PSA 8",
         "alt": "PSA 8 sketch card by Ian M. Sateikis of Doom in a pale hood on orange",
-        "width": 746,
-        "height": 1262
+        "width": 963,
+        "height": 1600
+      },
+      {
+        "file": "sketch-ian-sateikis-back.jpg",
+        "caption": "Back, signed Ian M. Sateikis",
+        "alt": "Back of the PSA 8 slab, with Ian M. Sateikis’s signature on the sketch card",
+        "width": 951,
+        "height": 1600
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "sketch-jeffrey-benitez",
@@ -413,7 +444,8 @@
         "width": 936,
         "height": 1272
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "sketch-matthew-lopez",
@@ -443,7 +475,8 @@
         "width": 775,
         "height": 1107
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "sketch-apex-rips",
@@ -473,7 +506,8 @@
         "width": 812,
         "height": 1300
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "anthology-90",
@@ -533,7 +567,8 @@
         "width": 931,
         "height": 1300
       }
-    ]
+    ],
+    "sketch": true
   },
   {
     "id": "topps-chrome-tb-12",
