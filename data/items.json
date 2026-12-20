@@ -799,23 +799,23 @@
     "categories": [
       "cards"
     ],
-    "name": "Sketch card, artist not named",
-    "detail": "One of a kind, hand-drawn, from 2025 Topps Chrome Marvel Studios. Shown by Apex Rips. The signature on the back looks like “Lucas”, dated 2025.",
+    "name": "Sketch card by Lucas",
+    "detail": "One of a kind, hand-drawn, from 2025 Topps Chrome Marvel Studios. Signed on the back and dated 2025.",
     "note": "Doom in a pale blue hood.",
-    "ebay": "Topps Chrome Marvel Studios Doom sketch",
+    "ebay": "Topps Chrome Marvel Studios sketch Lucas",
     "credit": "Apex Rips, eBay listing 407268544273",
     "photos": [
       {
         "file": "sketch-apex-rips.jpg",
         "caption": "Front",
-        "alt": "Sketch card on an Apex Rips stand: Doom with a pale blue hood and silver armour on orange",
+        "alt": "Sketch card by Lucas on an Apex Rips stand: Doom with a pale blue hood and silver armour on orange",
         "width": 817,
         "height": 1300
       },
       {
         "file": "sketch-apex-rips-back.jpg",
-        "caption": "Back, signed by the artist",
-        "alt": "Back of the sketch card on an Apex Rips stand, with the artist’s signature dated 2025",
+        "caption": "Back, signed Lucas",
+        "alt": "Back of the sketch card on an Apex Rips stand, with Lucas’s signature dated 2025",
         "width": 812,
         "height": 1300
       }
