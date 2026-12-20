@@ -409,7 +409,7 @@
       "cards"
     ],
     "name": "Dice Masters #29, Harnessing the Beyonders",
-    "detail": "Common, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
+    "detail": "From Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
     "note": "Doom on his throne. All four Dice Masters cards share this picture.",
     "ebay": "Dice Masters God Emperor Doom",
     "credit": "eBay listing 316997796011",
@@ -421,7 +421,8 @@
         "width": 1000,
         "height": 1400
       }
-    ]
+    ],
+    "rarity": "Common"
   },
   {
     "id": "dice-masters-69",
@@ -431,7 +432,7 @@
       "cards"
     ],
     "name": "Dice Masters #69, Singular Flaw",
-    "detail": "Uncommon, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
+    "detail": "From Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
     "note": "Doom on his throne. All four Dice Masters cards share this picture.",
     "ebay": "Dice Masters God Emperor Doom",
     "credit": "eBay listing 316997796011",
@@ -443,7 +444,8 @@
         "width": 1000,
         "height": 1400
       }
-    ]
+    ],
+    "rarity": "Uncommon"
   },
   {
     "id": "dice-masters-109",
@@ -453,7 +455,7 @@
       "cards"
     ],
     "name": "Dice Masters #109, Rabum Alal",
-    "detail": "Rare, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
+    "detail": "From Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
     "note": "Doom on his throne. All four Dice Masters cards share this picture.",
     "ebay": "Dice Masters God Emperor Doom",
     "credit": "eBay listing 316997796011",
@@ -465,7 +467,8 @@
         "width": 1000,
         "height": 1400
       }
-    ]
+    ],
+    "rarity": "Rare"
   },
   {
     "id": "dice-masters-140",
@@ -475,7 +478,7 @@
       "cards"
     ],
     "name": "Dice Masters #140, Destroyer of Worlds",
-    "detail": "Super rare, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
+    "detail": "From Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
     "note": "Doom on his throne. All four Dice Masters cards share this picture.",
     "ebay": "Dice Masters God Emperor Doom",
     "credit": "eBay listing 317001821529",
@@ -487,7 +490,8 @@
         "width": 1000,
         "height": 1400
       }
-    ]
+    ],
+    "rarity": "Super rare"
   },
   {
     "id": "diamond-bust-2022",

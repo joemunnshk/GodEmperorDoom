@@ -34,7 +34,7 @@ let shown = [];
 let current = 0;
 
 const inCategory = (item, key) => key === 'all' || item.categories.includes(key);
-const kinds = (item) => [...item.categories.map((c) => LABEL[c]), ...(item.variant ? ['Variant cover'] : [])].join(', ');
+const kinds = (item) => [...item.categories.map((c) => LABEL[c]), ...(item.variant ? ['Variant cover'] : []), ...(item.rarity ? [item.rarity] : [])].join(', ');
 const byline = (item) => `${item.maker}, ${item.year}`;
 
 function photo(p, lazy) {

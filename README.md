@@ -18,6 +18,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `art`, `cosplay`. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
 | `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
+| `rarity` | Optional, such as `Super rare`. Shown next to the category |
 | `name`, `detail` | Title and one line about it |
 | `note` | A sentence or two about the piece and how he looks in it |
 | `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
