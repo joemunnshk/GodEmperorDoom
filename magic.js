@@ -1,4 +1,4 @@
-// Click the card in the entrance: the gallery lights drop, light gathers in Doom's open hand,
+// Click the card in the entrance: the gallery lights drop, green fire gathers in Doom's open hand,
 // emerald smoke rolls out, and the veins in the marble wake up green.
 (() => {
   const HAND = [0.225, 0.324]; // where things sit in the photo, across and down
@@ -79,12 +79,26 @@ void main() {
     float a = smoke * foot * thick * smoothstep(0.12, 0.8, r + 0.25 * body);
     colour = smokeColour * a; alpha = a;
 
-    // White heat in the palm, with light spilling off it.
-    float flicker = 0.93 + 0.07 * noise(vec2(t * 7.0, 3.0));
-    float core = 0.95 * exp(-r * r * 900.0) + 0.5 * exp(-r * r * 110.0) + 0.42 * exp(-r * 5.2);
-    core *= gather * flicker * heat;
-    float rays = pow(noise(vec2(atan(p.y, p.x) * 3.2, t * 0.35)), 3.0) * exp(-r * 1.9) * gather * smoothstep(0.02, 0.25, r) * heat;
-    vec3 light = mix(emerald * 1.25, vec3(0.93, 1.0, 0.95), smoothstep(0.45, 1.35, core)) * core + emerald * rays * 0.7;
+    // Green fire churning in the palm: bright veins around dark pockets, licking up off the fingers.
+    vec3 light = vec3(0.0);
+    vec3 vivid = vec3(0.07, 0.86, 0.22);
+    if (heat > 0.5) {
+      float flicker = 0.9 + 0.1 * noise(vec2(t * 7.0, 3.0));
+      vec2 u = p * 30.0 + vec2(0.0, t * 2.8);
+      u += 2.4 * (vec2(noise(u * 0.55 + t * 0.9), noise(u * 0.55 + 7.0 - t * 0.8)) - 0.5);
+      float veins = 0.55 * (1.0 - abs(2.0 * noise(u) - 1.0)) + 0.45 * (1.0 - abs(2.0 * noise(u * 1.9 + 3.0) - 1.0));
+      veins = pow(veins, 2.6);
+      float tongue = length(p * vec2(1.0, p.y < 0.0 ? 0.6 : 1.2)) + (noise(u * 0.3 + 11.0) - 0.5) * 0.13;
+      float fire = (1.0 - smoothstep(0.035, 0.125, tongue)) * gather * flicker;
+      float blaze = veins * (0.6 + 0.9 * exp(-r * r * 260.0)) + 0.24 * exp(-r * r * 420.0);
+      vec3 flame = mix(vec3(0.0, 0.17, 0.05), vivid, smoothstep(0.05, 0.55, blaze));
+      flame = mix(flame, vec3(0.94, 1.0, 0.7), smoothstep(0.58, 1.08, blaze));
+      float fa = fire * clamp(0.5 + blaze * 1.5, 0.0, 1.0);
+      colour = colour * (1.0 - fa) + flame * fa; alpha = fa + alpha * (1.0 - fa);
+
+      float rays = pow(noise(vec2(atan(p.y, p.x) * 3.2, t * 0.35)), 3.0) * exp(-r * 1.9) * smoothstep(0.05, 0.3, r);
+      light += (vivid * 0.42 * exp(-r * 8.0) + emerald * (0.36 * exp(-r * 4.2) + rays * 0.7)) * gather * flicker;
+    }
 
     light += emerald * 0.3 * exp(-r * 1.1) * gather * (1.0 - heat); // with no palm in shot, the air itself glows
 
@@ -108,6 +122,21 @@ void main() {
     float la = clamp(max(light.r, max(light.g, light.b)), 0.0, 1.0);
     light = min(light, vec3(1.0));
     colour = colour * (1.0 - la) + light; alpha = la + alpha * (1.0 - la);
+
+    // Dark flecks breaking away from the hand, as if it were coming apart.
+    if (heat > 0.5) for (int i = 0; i < 30; i++) {
+      float n = float(i) + 60.0;
+      float k = hash(vec2(n, 3.3)), s = hash(vec2(n, 9.1)), life = 1.1 + 0.9 * s;
+      float age = t - 0.5 - k * 1.6;
+      if (age <= 0.0) continue;
+      age = mod(age, life);
+      float turn = mix(2.6, 4.9, hash(vec2(n, 5.7))); // left and up, away from his face
+      vec2 e = vec2(cos(turn), sin(turn)) * (0.05 + 0.13 * s * age + 0.05 * age) + vec2(0.012 * sin(age * 3.0 + n), -0.045 * age * age);
+      float rad = (0.003 + 0.0055 * k * k) * (1.0 - 0.6 * age / life);
+      vec2 o = p - e; o += 0.12 * rad * sin(o.yx / rad * 1.6 + n);
+      float speck = (1.0 - smoothstep(rad * 0.45, rad * 1.15, length(o))) * smoothstep(0.0, 0.15, age) * (1.0 - smoothstep(life * 0.7, life, age)) * gather * 0.8;
+      colour = colour * (1.0 - speck) + vec3(0.01, 0.08, 0.04) * speck; alpha = speck + alpha * (1.0 - speck);
+    }
   }
   colour += (hash(gl_FragCoord.xy + t) - 0.5) / 255.0 * alpha; // no banding in the dark
   gl_FragColor = vec4(clamp(colour, 0.0, 1.0), clamp(alpha, 0.0, 1.0));
