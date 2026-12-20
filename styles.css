@@ -135,10 +135,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .card { font: 500 clamp(0.95rem, 1.5vw, 1.3rem)/1.4 var(--sans); letter-spacing: 0.34em; margin-right: -0.34em; text-transform: uppercase; }
 .doors-ask { display: grid; justify-items: center; gap: 0.75rem; padding: 1.25rem; }
 .doors-ask .card { margin-bottom: 2rem; }
-.doors-ask button { min-height: 2.75rem; padding: 0 1.4rem; border: 1px solid transparent; border-radius: 2px; background: none; color: #cfc8ba; font: 500 1rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
-.doors-ask #enter { border-color: #c48a28; color: #f3d084; }
-.doors-ask button:hover { color: #fff; border-color: #f3d084; }
+.doors button { min-height: 2.75rem; padding: 0 1.4rem; border: 1px solid transparent; border-radius: 2px; background: none; color: #cfc8ba; font: 500 1rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
+.doors #enter { border-color: #c48a28; color: #f3d084; }
+.doors button:hover { color: #fff; border-color: #f3d084; }
 .doors :focus-visible { outline-color: #f3d084; }
+.doors .skip { position: absolute; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 1; background: #000; }
 .doors-cut { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .doors-ask:not([hidden]) + .doors-cut { display: none; }
 /* Each shot is taller than the last, until the gallery fills the screen. */

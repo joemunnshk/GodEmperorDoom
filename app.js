@@ -245,8 +245,15 @@ if (document.documentElement.classList.contains('doors-shut')) {
   loadPlayer().catch(() => { $('enter').hidden = true; });
   $('enter').addEventListener('click', () => enter(true));
   $('enter-quiet').addEventListener('click', () => enter(false));
-  $('doors-cut').addEventListener('click', openDoors);
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') openDoors(); });
+  // Skipping before choosing music goes in quietly. Skipping later keeps the song on.
+  const skip = () => {
+    if (!document.documentElement.classList.contains('doors-shut')) return;
+    if (!$('doors-ask').hidden) $('screening').hidden = true;
+    openDoors();
+  };
+  $('skip').addEventListener('click', skip);
+  $('doors-cut').addEventListener('click', skip);
+  window.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'Escape') skip(); });
 }
 
 fetch('data/items.json')
