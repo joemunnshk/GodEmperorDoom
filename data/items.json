@@ -548,6 +548,7 @@
   },
   {
     "id": "sajad-shah-50",
+    "standard": true,
     "year": "2023",
     "maker": "Webster’s Vault",
     "categories": [
@@ -570,6 +571,7 @@
   },
   {
     "id": "sajad-shah-10",
+    "variant": true,
     "year": "2023",
     "maker": "Webster’s Vault",
     "categories": [
@@ -592,6 +594,7 @@
   },
   {
     "id": "sajad-shah-nycc-15",
+    "variant": true,
     "year": "2023",
     "maker": "Webster’s Vault",
     "categories": [

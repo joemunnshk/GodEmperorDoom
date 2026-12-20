@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `cosplay`. `comics` shows as Comics/books and includes sketchbooks. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
 | `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics/books |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
-| `standard` | `true` on a standard comic cover, for the "Standard covers only" box |
+| `standard` | `true` on a standard comic cover, for the "Standard covers only" box. Every Comics/books item needs `standard` or `variant`, or it vanishes under both boxes |
 | `duplicate` | `true` on a card that repeats another card's picture. Hidden on Cards until "Hide duplicates" is unticked |
 | `text` | `true` on a card that is mostly words, such as the HeroClix character card. Hidden on Cards until "Hide text cards" is unticked |
 | `rarity` | Optional, such as `Super rare`. Shown next to the category |
