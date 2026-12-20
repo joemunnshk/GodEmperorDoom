@@ -237,6 +237,18 @@ $('music').addEventListener('click', async () => {
   await loadPlayer().then(() => player.playVideo(), () => {});
 });
 
+// Doom's card starts the song along with his magic, from the beat drop the first time. It never stops it.
+// The player loads when a pointer or the keyboard reaches the card, as browsers only allow sound soon after a click.
+for (const type of ['pointerenter', 'focus']) $('summon').addEventListener(type, () => loadPlayer().catch(() => {}));
+$('summon').addEventListener('click', () => {
+  loadPlayer().then(() => {
+    if (playing()) return;
+    $('screening').hidden = false;
+    if (player.getCurrentTime() < SONG_START) player.seekTo(SONG_START, true);
+    player.playVideo();
+  }, () => {});
+});
+
 const doors = $('doors');
 const behindDoors = [...document.body.children].filter((n) => n !== doors && n.tagName !== 'SCRIPT');
 
