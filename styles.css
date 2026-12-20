@@ -65,7 +65,6 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .filters button:hover { color: var(--gold-text); }
 .filters button[aria-pressed='true'] { color: var(--gold-text); border-color: #c48a28; }
 .filters .count { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.filters .is-empty:not([aria-pressed='true']) { color: #6d6780; font-weight: 400; }
 .variant-toggle { display: flex; justify-content: center; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--ink); }
 .variant-toggle input { accent-color: var(--gold-text); width: 1.1rem; height: 1.1rem; }
 

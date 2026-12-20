@@ -1,5 +1,51 @@
 [
   {
+    "id": "secret-wars-2",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "name": "Secret Wars #2",
+    "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 13 May 2015.",
+    "evidence": "Named in the story",
+    "note": "Widely listed as his first full appearance, though some sellers give that to #4. The story tells how God Emperor Doom made Battleworld. He is not on this cover.",
+    "ebay": "Secret Wars 2 2015 Hickman Ross",
+    "credit": "eBay listing 801062040318",
+    "photos": [
+      {
+        "file": "secret-wars-2.jpg",
+        "caption": "Cover A",
+        "alt": "Cover of Secret Wars 2 by Alex Ross: an army of Thors raising their hammers",
+        "width": 1054,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "secret-wars-4",
+    "year": "2015",
+    "maker": "Marvel Comics",
+    "categories": [
+      "comics"
+    ],
+    "name": "Secret Wars #4",
+    "detail": "By Jonathan Hickman and Esad Ribić, cover by Alex Ross. On sale 1 July 2015.",
+    "evidence": "On the cover",
+    "note": "Alex Ross paints him in his white hood and robes, sitting on his throne. Inside, he goes to the battlefield himself and kills Doctor Strange.",
+    "ebay": "Secret Wars 4 2015 Hickman Ross",
+    "credit": "eBay listing 336951156127",
+    "photos": [
+      {
+        "file": "secret-wars-4.jpg",
+        "caption": "Cover A",
+        "alt": "Cover of Secret Wars 4 by Alex Ross: Doom in white robes on a throne, with members of his court around him",
+        "width": 930,
+        "height": 1430
+      }
+    ]
+  },
+  {
     "id": "panini-c34-brazil",
     "year": "2020",
     "maker": "Panini",
@@ -64,7 +110,7 @@
     "year": "2020",
     "maker": "WizKids",
     "categories": [
-      "minis"
+      "figures"
     ],
     "name": "HeroClix Fantastic Four #061 figure",
     "detail": "Painted miniature on a dial base, released 22 July 2020. Sold together with its character card.",
@@ -106,12 +152,34 @@
     ]
   },
   {
+    "id": "funko-591",
+    "year": "2020",
+    "maker": "Funko",
+    "categories": [
+      "figures"
+    ],
+    "name": "Funko Pop! #591",
+    "detail": "2020 Spring Convention limited edition, made for Emerald City Comic Con and also sold by shops.",
+    "evidence": "Identified from the design",
+    "note": "The box says only “Doctor Doom”. We count it because he wears the white hood and tunic from Secret Wars instead of the usual green.",
+    "ebay": "Funko Pop 591 Doctor Doom",
+    "credit": "eBay listing 227634265232",
+    "photos": [
+      {
+        "file": "funko-591.jpg",
+        "caption": "In the box",
+        "alt": "Funko Pop number 591 in its box: Doctor Doom with a pale hood and a 2020 Spring Convention sticker",
+        "width": 900,
+        "height": 1250
+      }
+    ]
+  },
+  {
     "id": "dice-masters-29",
     "year": "2022–23",
     "maker": "WizKids",
     "categories": [
-      "cards",
-      "minis"
+      "cards"
     ],
     "name": "Dice Masters #29, Harnessing the Beyonders",
     "detail": "Common, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
@@ -134,8 +202,7 @@
     "year": "2022–23",
     "maker": "WizKids",
     "categories": [
-      "cards",
-      "minis"
+      "cards"
     ],
     "name": "Dice Masters #69, Singular Flaw",
     "detail": "Uncommon, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
@@ -158,8 +225,7 @@
     "year": "2022–23",
     "maker": "WizKids",
     "categories": [
-      "cards",
-      "minis"
+      "cards"
     ],
     "name": "Dice Masters #109, Rabum Alal",
     "detail": "Rare, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
@@ -182,8 +248,7 @@
     "year": "2022–23",
     "maker": "WizKids",
     "categories": [
-      "cards",
-      "minis"
+      "cards"
     ],
     "name": "Dice Masters #140, Destroyer of Worlds",
     "detail": "Super rare, from Dice Masters: Secret Wars. Dated 2022; sources put the release between October 2022 and May 2023.",
@@ -198,6 +263,43 @@
         "alt": "Dice Masters card: God Emperor Doom, Destroyer of Worlds, hooded on a red throne",
         "width": 1000,
         "height": 1400
+      }
+    ]
+  },
+  {
+    "id": "diamond-bust-2022",
+    "year": "2022",
+    "maker": "Diamond Select Toys",
+    "categories": [
+      "figures"
+    ],
+    "name": "Doctor Doom mini-bust, white robes",
+    "detail": "About 6 inches tall and limited to 1,000. Made for Diamond Comics’ 40th anniversary, designed by Nelson Asencio and sculpted by Juan Pitluk.",
+    "evidence": "Confirmed by the maker",
+    "note": "The box says only “Doctor Doom”. Diamond’s announcement says he is wearing his white robes as seen in Secret Wars.",
+    "ebay": "Doctor Doom white armor bust",
+    "credit": "eBay listings 286805743663 and 168602148999",
+    "photos": [
+      {
+        "file": "diamond-bust-2022.jpg",
+        "caption": "Front",
+        "alt": "Mini-bust of Doom in white robes with blue energy in both hands",
+        "width": 1045,
+        "height": 1420
+      },
+      {
+        "file": "diamond-bust-2022-side.jpg",
+        "caption": "Side",
+        "alt": "The same bust turned to the side",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "file": "diamond-bust-2022-box.jpg",
+        "caption": "Box",
+        "alt": "Box for the Doctor Doom resin mini-bust",
+        "width": 1000,
+        "height": 1200
       }
     ]
   },
@@ -275,8 +377,7 @@
     "year": "2023",
     "maker": "Upper Deck",
     "categories": [
-      "cards",
-      "minis"
+      "cards"
     ],
     "name": "Vs. System: Frightful Foes FFO-002",
     "detail": "His level 1 main character card, from a fixed game set. Dated 2022, released about September 2023.",
@@ -597,6 +698,51 @@
         "alt": "Back of TB-12, naming Doctor Doom",
         "width": 952,
         "height": 1244
+      }
+    ]
+  },
+  {
+    "id": "pop-mart-heroic-era",
+    "year": "2026",
+    "maker": "Pop Mart",
+    "categories": [
+      "figures"
+    ],
+    "name": "Pop Mart Heroic Era, secret figure",
+    "detail": "The hidden figure in the Marvel Heroic Era blind boxes, released 19 November 2026. Reported odds are 1 in 144.",
+    "evidence": "Named by the maker",
+    "note": "Pop Mart’s own picture calls him “God Emperor Doom”. He is holding up Thanos’s skull and spine, as in Secret Wars (2015).",
+    "ebay": "Pop Mart Heroic Era \"God Emperor Doom\"",
+    "credit": "Pop Mart, from eBay listing 860151937158",
+    "photos": [
+      {
+        "file": "pop-mart-heroic-era.jpg",
+        "caption": "Pop Mart’s picture",
+        "alt": "Small cartoon-style figure of God Emperor Doom in a white cloak, holding a skull and spine",
+        "width": 749,
+        "height": 864
+      }
+    ]
+  },
+  {
+    "id": "marvel-legends-2027",
+    "year": "2027",
+    "maker": "Hasbro",
+    "categories": [
+      "figures"
+    ],
+    "name": "Marvel Legends God Emperor Doom",
+    "detail": "Announced 16 November 2026 and due in spring 2027. Sold in the US only by Walmart, where pre-orders opened on 14 December 2026.",
+    "evidence": "Named by the maker",
+    "note": "Based on Secret Wars (2015). He comes with an unmasked, scarred head, a sword, and Thanos’s skull and spine.",
+    "credit": "Hasbro, via Murphy’s Multiverse",
+    "photos": [
+      {
+        "file": "marvel-legends-2027.jpg",
+        "caption": "Hasbro’s picture, unmasked",
+        "alt": "Marvel Legends figure in white robes and dark armour, unmasked and leaning on a sword",
+        "width": 704,
+        "height": 1024
       }
     ]
   }

@@ -15,12 +15,12 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `id` | Unique, lowercase with hyphens |
 | `year` | Release year, as text |
 | `maker` | Manufacturer or publisher |
-| `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `lego`, `statues`, `vinyl`, `minis`, `art`, `cosplay` |
+| `categories` | One or more of `cards`, `stickers`, `comics`, `figures`, `art`, `cosplay`. `figures` covers action figures, LEGO, statues, busts, vinyl and game miniatures. A category with nothing in it is hidden |
 | `variant` | `true` on a variant cover. Adds the tag and a "Variant covers only" box under Comics |
 | `sketch` | `true` on a 1/1 sketch card. The "Show 1/1 sketches" box under Cards hides these when unticked |
 | `name`, `detail` | Title and one line about it |
 | `evidence`, `note` | How we know it is God Emperor Doom, as a short label and a sentence or two |
-| `ebay` | Search words for the eBay link |
+| `ebay` | Search words for the eBay link. Leave it out if the piece is not on sale yet, and the button is hidden |
 | `credit` | Photo credit |
 | `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall |
 

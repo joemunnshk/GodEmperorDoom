@@ -2,13 +2,10 @@ const CATEGORIES = [
   ['cards', 'Cards'],
   ['stickers', 'Stickers'],
   ['comics', 'Comics'],
-  ['figures', 'Action figures'],
-  ['lego', 'LEGO'],
-  ['statues', 'Statues and busts'],
-  ['vinyl', 'Funko and vinyl'],
-  ['minis', 'Minis and games'],
-  ['art', 'Art and prints'],
-  ['cosplay', 'Cosplay and replicas'],
+  // Every figure: action figures, LEGO, statues, busts, vinyl and game miniatures.
+  ['figures', 'Figures'],
+  ['art', 'Art'],
+  ['cosplay', 'Cosplay'],
 ];
 const LABEL = Object.fromEntries(CATEGORIES);
 
@@ -49,8 +46,9 @@ function work(item) {
   const open = () => openViewer(item);
   const frame = el('button', { type: 'button', className: 'frame', onclick: open }, photo(item.photos[0], true));
   frame.setAttribute('aria-label', `View ${item.name}`);
-  const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: 'Details and where to buy' });
-  more.setAttribute('aria-label', `Details and where to buy: ${item.name}`);
+  const moreText = item.ebay ? 'Details and where to buy' : 'Details';
+  const more = el('button', { type: 'button', className: 'more', onclick: open, textContent: moreText });
+  more.setAttribute('aria-label', `${moreText}: ${item.name}`);
   return el('article', { className: 'work', id: `work-${item.id}` },
     el('div', { className: 'hang' }, frame),
     el('div', { className: 'label' },
@@ -73,16 +71,16 @@ function openViewer(item) {
   current = shown.indexOf(item);
   $('viewer-photos').replaceChildren(...item.photos.map((p) =>
     el('figure', {}, el('div', { className: 'frame' }, photo(p)), el('figcaption', { textContent: p.caption }))));
-  $('plaque').replaceChildren(
+  $('plaque').replaceChildren(...[
     el('h2', { id: 'viewer-title', textContent: item.name }),
     el('p', { textContent: byline(item) }),
     el('p', { textContent: kinds(item) }),
     el('p', { className: 'detail', textContent: item.detail }),
     el('p', { className: 'evidence', textContent: item.evidence }),
     el('p', { className: 'note', textContent: item.note }),
-    el('a', { className: 'buy', href: EBAY_SEARCH(item.ebay), target: '_blank', rel: 'sponsored noopener', textContent: 'Find on eBay' }),
-    el('p', { className: 'disclosure', textContent: EBAY_DISCLOSURE }),
-    el('p', { className: 'credit', textContent: `Photo: ${item.credit}` }));
+    item.ebay && el('a', { className: 'buy', href: EBAY_SEARCH(item.ebay), target: '_blank', rel: 'sponsored noopener', textContent: 'Find on eBay' }),
+    item.ebay && el('p', { className: 'disclosure', textContent: EBAY_DISCLOSURE }),
+    el('p', { className: 'credit', textContent: `Photo: ${item.credit}` })].filter(Boolean));
   $('prev').disabled = $('next').disabled = shown.length < 2;
   if (!$('viewer').open) $('viewer').showModal();
   $('viewer').scrollTop = 0;
@@ -106,14 +104,18 @@ function render() {
     : shown.reduce((m, i) => m.set(i.year.slice(0, 4), [...(m.get(i.year.slice(0, 4)) || []), i]), new Map());
   $('walls').replaceChildren(...(shown.length
     ? [...years.values()].map(wall)
-    : [el('p', { className: 'empty', textContent: `No ${category === 'lego' ? 'LEGO' : LABEL[category].toLowerCase()} in the collection yet.` })]));
+    : [el('p', { className: 'empty', textContent: 'Nothing here yet.' })]));
   $('status').textContent = `${shown.length} ${shown.length === 1 ? 'piece' : 'pieces'} shown`;
 }
 
 function buildFilters() {
-  $('filters').replaceChildren(...[['all', 'All'], ...CATEGORIES].map(([key, label]) => {
-    const count = items.filter((i) => inCategory(i, key)).length;
-    const b = el('button', { type: 'button', className: count ? '' : 'is-empty' }, label,
+  const countOf = (key) => items.filter((i) => inCategory(i, key)).length;
+  if (!countOf(category)) category = 'all';
+  // Empty categories stay out of the list until something is added to them.
+  const filled = [['all', 'All'], ...CATEGORIES].filter(([key]) => countOf(key));
+  $('filters').replaceChildren(...filled.map(([key, label]) => {
+    const count = countOf(key);
+    const b = el('button', { type: 'button' }, label,
       el('span', { className: 'count', textContent: count }));
     b.dataset.key = key;
     b.addEventListener('click', () => {
