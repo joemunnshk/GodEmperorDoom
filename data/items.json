@@ -410,8 +410,8 @@
         "file": "sketch-jeffrey-benitez.jpg",
         "caption": "Front",
         "alt": "Sketch card by Jeffrey Benitez: Doom in a white hood and wrapped cloak on red",
-        "width": 196,
-        "height": 266
+        "width": 936,
+        "height": 1272
       }
     ]
   },
@@ -433,8 +433,15 @@
         "file": "sketch-matthew-lopez.jpg",
         "caption": "Front",
         "alt": "Sketch card signed Matthew Lopez: Doom with a pale blue hood on orange",
-        "width": 210,
-        "height": 266
+        "width": 680,
+        "height": 926
+      },
+      {
+        "file": "sketch-matthew-lopez-back.jpg",
+        "caption": "Back, signed Matthew Lopez",
+        "alt": "Back of the Topps sketch card with Matthew Lopez’s signature",
+        "width": 775,
+        "height": 1107
       }
     ]
   },
@@ -446,7 +453,7 @@
       "cards"
     ],
     "name": "Sketch card, artist not named",
-    "detail": "One of a kind, hand-drawn, from 2025 Topps Chrome Marvel Studios. Shown by Apex Rips.",
+    "detail": "One of a kind, hand-drawn, from 2025 Topps Chrome Marvel Studios. Shown by Apex Rips. The signature on the back looks like “Lucas”, dated 2025.",
     "evidence": "Possibly him, less certain",
     "note": "The listing does not name God Emperor Doom. The hood is pale blue rather than white, so this is a weaker match.",
     "ebay": "Topps Chrome Marvel Studios Doom sketch",
@@ -456,8 +463,15 @@
         "file": "sketch-apex-rips.jpg",
         "caption": "Front",
         "alt": "Sketch card on an Apex Rips stand: Doom with a pale blue hood and silver armour on orange",
-        "width": 294,
-        "height": 392
+        "width": 817,
+        "height": 1300
+      },
+      {
+        "file": "sketch-apex-rips-back.jpg",
+        "caption": "Back, signed by the artist",
+        "alt": "Back of the sketch card on an Apex Rips stand, with the artist’s signature dated 2025",
+        "width": 812,
+        "height": 1300
       }
     ]
   },
@@ -509,8 +523,15 @@
         "file": "sketch-jason-sobol.jpg",
         "caption": "Front",
         "alt": "Sketch card by Jason Sobol: Doom in a white hood and cloak with green energy behind him",
-        "width": 188,
-        "height": 268
+        "width": 922,
+        "height": 1300
+      },
+      {
+        "file": "sketch-jason-sobol-back.jpg",
+        "caption": "Back, signed Jason Sobol",
+        "alt": "Back of the Topps Finest Fantastic Four sketch card with Jason Sobol’s signature",
+        "width": 931,
+        "height": 1300
       }
     ]
   },
