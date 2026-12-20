@@ -240,6 +240,8 @@ async function enter(withMusic) {
 
 if (document.documentElement.classList.contains('doors-shut')) {
   for (const n of behindDoors) n.inert = true;
+  // Have the pictures ready before the first cut.
+  for (const file of ['photos/secret-wars-3-coker.jpg', 'photos/secret-wars-4-second.jpg']) new Image().src = file;
   loadPlayer().catch(() => { $('enter').hidden = true; });
   $('enter').addEventListener('click', () => enter(true));
   $('enter-quiet').addEventListener('click', () => enter(false));
