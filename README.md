@@ -30,7 +30,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `photos` | List of `file`, `caption`, `alt`, `width` and `height`. The first is the one that hangs on the wall. If it is landscape, add `rotate`: `true` for a Rotate button that turns it on its side |
 
 Items hang two to a row, on one wall per release year, taken from the first four digits of `year`. Crop photos to the item, since each one is framed.
-The gallery opens on Cards (`HOME` in `app.js`). `?category=all` shows everything, and `?category=comics` and so on open the others.
+Every visit and refresh opens on Cards (`category` in `app.js`). The address never holds a category, only a single piece (`#secret-wars-9`).
 Link to a piece with its id, as in `#anthology-90`.
 
 ## The look

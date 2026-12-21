@@ -24,11 +24,10 @@ const el = (tag, props = {}, ...children) => {
 };
 
 let items = [];
-// The gallery opens on Cards. ?category=all shows everything.
-const HOME = 'cards';
-let category = new URLSearchParams(location.search).get('category');
-if (category === 'art') category = 'comics'; // old links
-if (category !== 'all' && !LABEL[category]) category = HOME;
+// Every visit and every refresh opens on Cards. The category is never kept in the address, or a phone's
+// open tab would keep coming back to the last one used.
+let category = 'cards';
+if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
 let shown = [];
 let current = 0;
@@ -97,7 +96,7 @@ function openViewer(item) {
   $('prev').disabled = $('next').disabled = shown.length < 2;
   if (!$('viewer').open) $('viewer').showModal();
   $('viewer').scrollTop = 0;
-  history.replaceState(null, '', `${location.search}#${item.id}`);
+  history.replaceState(null, '', `#${item.id}`);
 }
 const step = (by) => openViewer(shown[(current + by + shown.length) % shown.length]);
 
@@ -145,18 +144,10 @@ function buildFilters() {
     b.dataset.key = key;
     b.addEventListener('click', () => {
       category = key;
-      history.replaceState(null, '', key === HOME ? location.pathname : `?category=${key}`);
       render();
     });
     return b;
   }));
-}
-
-// On a phone the categories scroll sideways, so a linked one may start off screen.
-function showActiveFilter() {
-  const row = $('filters');
-  const b = row.querySelector('[aria-pressed="true"]');
-  row.scrollLeft = b.offsetLeft - row.offsetLeft - 20;
 }
 
 $('foot-disclosure').textContent = EBAY_DISCLOSURE;
@@ -170,7 +161,7 @@ for (const id of ['no-duplicates', 'no-text', 'sketches']) $(id).addEventListene
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 $('viewer-close').addEventListener('click', () => $('viewer').close());
-$('viewer').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+$('viewer').addEventListener('close', () => history.replaceState(null, '', location.pathname));
 $('viewer').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
@@ -336,7 +327,7 @@ $('replay').addEventListener('click', () => {
 // Always ask for the newest list, so an update never shows half old and half new.
 fetch('data/items.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`items.json: ${r.status}`); return r.json(); })
-  .then((data) => { items = data; buildFilters(); render(); showActiveFilter(); openFromHash(); })
+  .then((data) => { items = data; buildFilters(); render(); openFromHash(); })
   .catch((err) => {
     console.error(err);
     $('walls').replaceChildren(el('p', { className: 'empty', textContent: 'The collection did not load. Refresh the page to try again.' }));
