@@ -177,21 +177,25 @@ $('viewer').addEventListener('keydown', (e) => {
 });
 window.addEventListener('hashchange', openFromHash);
 
-// Easter egg: type "doom" anywhere.
+// Easter egg: type "doom" anywhere, or press the line in the footer.
 let typed = '';
 let eggTimer = 0;
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.key.length !== 1) return;
   typed = (typed + e.key.toLowerCase()).slice(-4);
-  if (typed !== 'doom' || eggTimer) return;
+  if (typed === 'doom') speakHisName();
+});
+$('summons').addEventListener('click', speakHisName);
+function speakHisName() {
   typed = '';
+  if (eggTimer) return;
   const crumbles = window.canCrumble?.();
   $('egg').style.setProperty('--egg-time', crumbles ? '5.6s' : '4s');
   $('egg').showPopover();
   window.smokeBehind?.($('egg'), { from: 0.45, speed: crumbles ? 0.88 : 1.15 });
   if (crumbles) setTimeout(() => window.crumble($('egg'), document.querySelector('.egg-word')), 2300);
   eggTimer = setTimeout(() => { $('egg').hidePopover(); $('egg').classList.remove('crumbling'); eggTimer = 0; }, crumbles ? 5600 : 4000);
-});
+}
 
 // Light moves across the gold leaf with the pointer.
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
