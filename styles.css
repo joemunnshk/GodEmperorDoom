@@ -235,6 +235,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .screening .frame { width: min(100%, 620px); cursor: default; transform: none; }
 .screening iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; }
 .screening .label { width: min(100%, 620px); }
+.screening .more { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.screening .disclosure { margin: 0 0 0.6rem; }
 .corner { position: fixed; right: clamp(1.5rem, 4vw, 4rem); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 2; display: flex; gap: 0.6rem; }
 .music { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #c48a28; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
 .music:hover { color: var(--gold-text); border-color: var(--gold-text); }

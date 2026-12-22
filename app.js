@@ -181,6 +181,7 @@ function buildFilters() {
 }
 
 $('foot-disclosure').textContent = EBAY_DISCLOSURE;
+$('vinyl-link').href = EBAY_SEARCH('Madvillain All Caps vinyl');
 window.addEventListener('resize', levelPlaques);
 document.fonts.addEventListener('loadingdone', levelPlaques);
 // A cover is standard or a variant, so ticking one box clears the other.
