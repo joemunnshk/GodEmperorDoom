@@ -31,6 +31,7 @@ if (location.search) history.replaceState(null, '', location.pathname + location
 
 let shown = [];
 let current = 0;
+let viewing = shown; // the pieces Previous and Next step through
 
 const inCategory = (item, key) => key === 'all' || item.categories.includes(key);
 const kinds = (item) => [...item.categories.map((c) => LABEL[c]), ...(item.variant ? ['Variant cover'] : []), ...(item.rarity ? [item.rarity] : [])].join(', ');
@@ -79,9 +80,10 @@ function wall(pieces) {
   return el('section', { className: 'wall' }, el('h2', { textContent: heading }), el('div', { className: 'row' }, ...pieces.map(work)));
 }
 
-function openViewer(item) {
-  if (!shown.includes(item)) { category = 'all'; render(); }
-  current = shown.indexOf(item);
+function openViewer(item, list) {
+  if (!list && !shown.includes(item)) { category = 'all'; render(); }
+  viewing = list || shown;
+  current = viewing.indexOf(item);
   $('viewer-photos').replaceChildren(...item.photos.map((p) =>
     el('figure', {}, el('div', { className: 'frame' }, photo(p)), el('figcaption', { textContent: p.caption }))));
   $('plaque').replaceChildren(...[
@@ -92,13 +94,41 @@ function openViewer(item) {
     el('p', { className: 'note', textContent: item.note }),
     item.ebay && el('a', { className: 'buy', href: EBAY_SEARCH(item.ebay), target: '_blank', rel: 'sponsored noopener', textContent: 'Find on eBay' }),
     item.ebay && el('p', { className: 'disclosure', textContent: EBAY_DISCLOSURE }),
+    shareButton(item),
     el('p', { className: 'credit', textContent: `Photo: ${item.credit}` })].filter(Boolean));
-  $('prev').disabled = $('next').disabled = shown.length < 2;
+  $('prev').disabled = $('next').disabled = viewing.length < 2;
   if (!$('viewer').open) $('viewer').showModal();
   $('viewer').scrollTop = 0;
   history.replaceState(null, '', `#${item.id}`);
 }
-const step = (by) => openViewer(shown[(current + by + shown.length) % shown.length]);
+const step = (by) => openViewer(viewing[(current + by + viewing.length) % viewing.length], viewing);
+
+function shareButton(item) {
+  const said = el('p', { className: 'said', role: 'status' });
+  const b = el('button', { type: 'button', className: 'plain-button share-piece', textContent: 'Share this piece' });
+  b.addEventListener('click', () => window.shareOrCopy({ title: item.name, text: item.short || item.note, url: `${location.origin}${location.pathname}#${item.id}` }, said));
+  return el('div', {}, b, said);
+}
+
+// The five pieces for someone who only knows the film. The comic's ending stays shut until asked for.
+const STORY = [
+  ['secret-wars-4-second', 'A god on his throne', 'In the 2015 comic, every universe is dying. Doom saves what he can, builds Battleworld from the pieces and rules it as a god.'],
+  ['secret-wars-2-second', 'The mask in the storm', 'His first full appearance. Look for his mask in the clouds, above the Thors who police his world.', '50% 0%'],
+  ['panini-c34-brazil', 'His first card', 'It came out in 2020, five years after the comic.'],
+  ['marvel-legends-2027', 'He beats Thanos', 'Thanos challenges him and loses his spine. This 2027 figure comes with it.', '50% 0%'],
+  ['secret-wars-9', 'The last fight', 'Reed Richards of the Fantastic Four comes to end his rule.', '50% 60%', 'Reed wins. He brings the universes back and heals Doom’s scarred face.'],
+];
+function buildStory() {
+  const pieces = STORY.map(([id]) => items.find((i) => i.id === id));
+  $('story').replaceChildren(...STORY.map(([, title, line, crop, ending], i) => {
+    const frame = el('button', { type: 'button', className: 'frame', onclick: () => openViewer(pieces[i], pieces) }, photo(pieces[i].photos[0], true));
+    frame.setAttribute('aria-label', `View ${pieces[i].name}`);
+    if (crop) frame.firstChild.style.objectPosition = crop;
+    return el('li', {}, frame, el('h3', { textContent: title }), el('p', { textContent: line }),
+      ending && el('details', { className: 'ending' }, el('summary', { textContent: 'How it ends (spoiler)' }), el('p', { textContent: ending })));
+  }));
+  $('read-link').href = EBAY_SEARCH('Secret Wars Hickman Ribic TPB');
+}
 
 function openFromHash() {
   const item = items.find((i) => i.id === location.hash.slice(1));
@@ -327,7 +357,7 @@ $('replay').addEventListener('click', () => {
 // Always ask for the newest list, so an update never shows half old and half new.
 fetch('data/items.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`items.json: ${r.status}`); return r.json(); })
-  .then((data) => { items = data; buildFilters(); render(); openFromHash(); })
+  .then((data) => { items = data; buildFilters(); render(); buildStory(); openFromHash(); })
   .catch((err) => {
     console.error(err);
     $('walls').replaceChildren(el('p', { className: 'empty', textContent: 'The collection did not load. Refresh the page to try again.' }));

@@ -50,3 +50,11 @@ Figures all hang in a 3:4 frame. The whole photo shows on white by default. On a
 Clicking the card in the entrance dims the room and casts emerald smoke from Doom's hand (`magic.js`, WebGL). `HAND` and `EYES` are positions in that photo, so change them if the photo changes. It reads `marble.webp` to light the veins, so keep `slab` in step with `--marble` in `styles.css`. With reduced motion on, or without WebGL, only a soft green glow shows. `smokeBehind` plays the same smoke behind the last title of the opening and the typed "doom".
 
 The throne back behind that card is an inline drawing in `index.html`, sized from the card by `--frame` in `styles.css`. Its emblem (`.crest`) sits above "God Emperor" and glows green during the magic.
+
+## For people who come from the film
+
+"Start here" shows five pieces with a line of story each (`STORY` in `app.js`). The comic's ending stays behind a spoiler button. "Read the story" is an eBay Partner Network search for the collected book.
+
+"Kneel before Doom" (`kneel.js`) turns a visitor's name into a picture of their own plaque, drawn in the browser. The name is never sent anywhere. The lands come from Battleworld, and the joke about each one is ours.
+
+`share.jpg` is the 1200 x 630 picture shown when someone posts a link to the site.

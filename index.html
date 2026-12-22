@@ -9,14 +9,18 @@
 <link rel="canonical" href="https://joemunnshk.github.io/GodEmperorDoom/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="God Emperor Doom: the gallery">
-<meta property="og:description" content="Cards, comics, books and figures of the white-robed Doom from Secret Wars (2015).">
+<meta property="og:description" content="You saw him take the throne. This is where he came from.">
 <meta property="og:url" content="https://joemunnshk.github.io/GodEmperorDoom/">
-<meta property="og:image" content="https://joemunnshk.github.io/GodEmperorDoom/photos/anthology-90.jpg">
+<meta property="og:image" content="https://joemunnshk.github.io/GodEmperorDoom/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="God Emperor Doom in gold on white marble, with Doom in white robes in the middle">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <script>
 // The dark opening shows once per visit, and never over a link to a single piece.
 if (!location.hash && !sessionStorage.getItem('entered')) document.documentElement.classList.add('doors-shut');
@@ -59,7 +63,8 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
     <button type="button" class="frame" id="summon" aria-label="Release Doom’s magic and play music"><img src="photos/anthology-90.jpg" width="864" height="1238" alt="Marvel Anthology card 90: Doom in white robes reaching forward from his throne" fetchpriority="high"></button>
     <span class="half right foil" aria-hidden="true">om</span>
   </div>
-  <p class="intro">Collectibles of the white-robed Doom who ruled Battleworld in Secret Wars (2015).</p>
+  <p class="intro"><strong>You saw him take the throne. This is where he came from.</strong> <span class="what">Cards, comics and figures of God Emperor Doom.</span></p>
+  <button type="button" class="gold-button hail open-kneel">Kneel before Doom</button>
   <canvas class="magic" id="magic-back" aria-hidden="true"></canvas>
   <canvas class="magic" id="magic-front" aria-hidden="true"></canvas>
 </header>
@@ -71,21 +76,46 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
     <p class="note">MF DOOM took his name and his metal mask from Doctor Doom.</p>
   </div>
 </section>
+<section class="start" id="start" aria-labelledby="start-title">
+  <header>
+    <h2 id="start-title">Start here</h2>
+    <p>New to Doom? Five pieces tell his story.</p>
+  </header>
+  <ol class="story" id="story"></ol>
+</section>
+<section class="read" aria-labelledby="read-title">
+  <div class="covers" aria-hidden="true"><img src="photos/secret-wars-2.jpg" alt="" loading="lazy" width="1054" height="1600"><img src="photos/secret-wars-7.jpg" alt="" loading="lazy" width="900" height="1366"><img src="photos/secret-wars-4.jpg" alt="" loading="lazy" width="930" height="1430"></div>
+  <div>
+    <h2 id="read-title">Read the story</h2>
+    <p>Secret Wars by Jonathan Hickman and Esad Ribić. All nine issues are collected in one book.</p>
+    <a class="gold-button" id="read-link" target="_blank" rel="sponsored noopener">Find the book on eBay</a>
+    <p class="disclosure">We may earn a commission from eBay links.</p>
+  </div>
+</section>
 <main id="gallery" tabindex="-1">
+  <header class="collection">
+    <h2>The collection</h2>
+    <p>God Emperor Doom collectibles in order, oldest first.</p>
+  </header>
   <nav class="filters" id="filters" aria-label="Filter by category"></nav>
   <div class="toggles" id="cover-toggles" role="group" aria-label="Covers" hidden>
     <label><input type="checkbox" id="standards" autocomplete="off"> Standard covers only</label>
     <label><input type="checkbox" id="variants" autocomplete="off"> Variant covers only</label>
   </div>
   <div class="toggles" id="card-toggles" role="group" aria-label="Cards" hidden>
-    <label><input type="checkbox" id="no-duplicates" checked autocomplete="off"> Hide duplicates</label>
-    <label><input type="checkbox" id="no-text" checked autocomplete="off"> Hide text cards</label>
-    <label><input type="checkbox" id="sketches" autocomplete="off"> Show 1/1 sketches</label>
+    <label><input type="checkbox" id="no-duplicates" checked autocomplete="off"> Hide repeated pictures</label>
+    <label><input type="checkbox" id="no-text" checked autocomplete="off"> Hide cards that are mostly text</label>
+    <label><input type="checkbox" id="sketches" autocomplete="off"> Show one-of-a-kind sketches</label>
   </div>
   <p class="sr-only" id="status" role="status"></p>
   <div id="walls"></div>
   <noscript><p class="empty">This gallery needs JavaScript to show the collection.</p></noscript>
 </main>
+<section class="court" aria-labelledby="court-title">
+  <h2 id="court-title">Kneel before Doom</h2>
+  <p>Give your name and rule a piece of Battleworld for him.</p>
+  <button type="button" class="gold-button open-kneel">Kneel</button>
+</section>
 <footer>
   <button class="summons" id="summons" type="button">Speak his name. <span class="by-key">Type DOOM.</span><span class="by-touch">Tap DOOM.</span></button>
   <p id="foot-disclosure"></p>
@@ -102,6 +132,31 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
     <div class="plaque" id="plaque"></div>
   </div>
 </dialog>
+<dialog id="kneel" aria-labelledby="kneel-title">
+  <div id="kneel-stage">
+    <button type="button" class="plain-button" id="kneel-close">Close</button>
+    <form id="kneel-ask">
+      <h2 class="foil" id="kneel-title">Kneel before Doom</h2>
+      <p>He split Battleworld into lands and gave them to those who served him. Give your name and take yours.</p>
+      <label class="name">Your name <input id="kneel-name" name="name" maxlength="24" required autocomplete="given-name"></label>
+      <fieldset class="ranks"><legend class="sr-only">Title</legend>
+        <label><input type="radio" name="rank" value="Baron" checked> Baron</label>
+        <label><input type="radio" name="rank" value="Baroness"> Baroness</label>
+      </fieldset>
+      <button class="gold-button">Kneel</button>
+      <p class="small">Your name stays on this device.</p>
+    </form>
+    <div id="kneel-result" hidden>
+      <img id="kneel-picture" width="1080" height="1350" alt="">
+      <div class="kneel-actions">
+        <button type="button" class="gold-button" id="kneel-share">Share</button>
+        <a class="plain-button" id="kneel-save" download="kneel-before-doom.png">Save picture</a>
+        <button type="button" class="plain-button" id="kneel-again">Change name</button>
+      </div>
+      <p class="said" id="kneel-status" role="status"></p>
+    </div>
+  </div>
+</dialog>
 <div class="corner">
   <button type="button" class="music" id="replay">Replay intro</button>
   <button type="button" class="music" id="music">Play music</button>
@@ -110,8 +165,9 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
   <p class="egg-word" aria-label="Doom"><span class="foil">D</span><span class="foil">O</span><span class="foil">O</span><span class="foil">M</span></p>
   <p class="egg-line">All of Battleworld kneels.</p>
 </div>
-<script src="app.js?v=26" defer></script>
+<script src="app.js?v=27" defer></script>
 <script src="magic.js?v=5" defer></script>
 <script src="crumble.js?v=1" defer></script>
+<script src="kneel.js?v=1" defer></script>
 </body>
 </html>
