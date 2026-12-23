@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 <script>
 // The dark opening shows once per visit, and never over a link to a single piece.
 if (!location.hash && !sessionStorage.getItem('entered')) document.documentElement.classList.add('doors-shut');
@@ -83,7 +83,9 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
     <h2 id="start-title">Start here</h2>
     <p>New to God Emperor Doom? Five pieces tell his story.</p>
   </header>
-  <ol class="story" id="story"></ol>
+  <p class="warning" id="story-warning">It follows the 2015 comic, so it may spoil Avengers: Secret Wars.</p>
+  <ol class="story veiled" id="story"></ol>
+  <button type="button" class="gold-button" id="unveil" aria-describedby="story-warning">Show me the story</button>
 </section>
 <section class="read" aria-labelledby="read-title">
   <div class="covers" aria-hidden="true"><img src="photos/secret-wars-2.jpg" alt="" loading="lazy" width="1054" height="1600"><img src="photos/secret-wars-7.jpg" alt="" loading="lazy" width="900" height="1366"><img src="photos/secret-wars-4.jpg" alt="" loading="lazy" width="930" height="1430"></div>
@@ -167,7 +169,7 @@ if (!location.hash && !sessionStorage.getItem('entered')) document.documentEleme
   <p class="egg-word" aria-label="Doom"><span class="foil">D</span><span class="foil">O</span><span class="foil">O</span><span class="foil">M</span></p>
   <p class="egg-line">All of Battleworld kneels.</p>
 </div>
-<script src="app.js?v=31" defer></script>
+<script src="app.js?v=32" defer></script>
 <script src="magic.js?v=6" defer></script>
 <script src="crumble.js?v=1" defer></script>
 <script src="kneel.js?v=1" defer></script>

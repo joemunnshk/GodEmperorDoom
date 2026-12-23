@@ -272,7 +272,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .egg:popover-open, .egg *, .shot::before { animation: none !important; }
+  .egg:popover-open, .egg *, .shot::before, .story li { animation: none !important; }
   .frame:hover { transform: none; }
 }
 
@@ -312,6 +312,25 @@ html:has(dialog[open]) { overflow: hidden; }
   .story li:nth-child(3) .frame { max-width: 27rem; }
   .story h3 { margin-top: 0.9rem; font-size: 1.35rem; }
 }
+/* Before "Show me the story": five blank canvases with only their numbers on. */
+.start { display: grid; justify-items: center; }
+.start .story { width: 100%; }
+.start .warning { margin-top: 0.35rem; text-align: center; text-wrap: balance; }
+.start > .gold-button { margin-top: 2.25rem; }
+.story.veiled { grid-template: auto / 1fr 1fr 1.7fr 1fr 1fr; gap: 0 clamp(0.5rem, 2vw, 1.4rem); max-width: 46rem; cursor: pointer; }
+.story.veiled li { grid-row: auto; grid-column: auto; grid-template-rows: none; align-content: end; }
+.story.veiled li > :not(.frame) { display: none; }
+.story.veiled .frame { position: relative; --mat: 0px; --rail: clamp(4px, 1vw, 7px); }
+.story.veiled li:nth-child(3) .frame { --rail: clamp(5px, 1.4vw, 10px); }
+.story.veiled .frame img { visibility: hidden; }
+.story.veiled .frame::after { content: counter(piece, upper-roman); position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold-text); font: 500 clamp(1.1rem, 3.4vw, 2rem)/1 var(--display); letter-spacing: 0.06em; }
+.story.veiled li:nth-child(3) .frame::after { font-size: clamp(1.7rem, 5.5vw, 3.2rem); }
+.story.unveiled li { animation: unveil 0.7s both; }
+.story.unveiled li:nth-child(2) { animation-delay: 0.1s; }
+.story.unveiled li:nth-child(3) { animation-delay: 0.2s; }
+.story.unveiled li:nth-child(4) { animation-delay: 0.3s; }
+.story.unveiled li:nth-child(5) { animation-delay: 0.4s; }
+@keyframes unveil { from { opacity: 0; } }
 .story div { display: grid; justify-items: center; align-content: start; }
 .ending { display: grid; justify-items: center; margin-top: 0.4rem; }
 .ending summary { min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; color: var(--gold-text); font-weight: 600; cursor: pointer; list-style: none; }

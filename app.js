@@ -123,11 +123,23 @@ function buildStory() {
   $('story').replaceChildren(...STORY.map(([, title, line, ending], i) => {
     const frame = el('button', { type: 'button', className: 'frame', onclick: () => openViewer(pieces[i], pieces) }, photo(pieces[i].photos[0], true));
     frame.setAttribute('aria-label', `View ${pieces[i].name}`);
-    return el('li', {}, frame, el('h3', { textContent: title }), el('div', {}, el('p', { textContent: line }),
+    return el('li', { inert: true }, frame, el('h3', { textContent: title }), el('div', {}, el('p', { textContent: line }),
       ending && el('details', { className: 'ending' }, el('summary', { textContent: 'How it ends (spoiler)' }), el('p', { textContent: ending }))));
   }));
   $('read-link').href = EBAY_SEARCH('Secret Wars Hickman Ribic TPB');
 }
+
+// The story stays under blank canvases until someone asks for it, because the comic may give the next film away.
+function unveil() {
+  const story = $('story');
+  if (!story.classList.contains('veiled') || !story.children.length) return;
+  story.classList.replace('veiled', 'unveiled');
+  for (const li of story.children) li.inert = false;
+  $('unveil').hidden = $('story-warning').hidden = true;
+  story.querySelector('.frame').focus({ preventScroll: true });
+}
+$('unveil').addEventListener('click', unveil);
+$('story').addEventListener('click', unveil);
 
 function openFromHash() {
   const item = items.find((i) => i.id === location.hash.slice(1));
