@@ -112,20 +112,19 @@ function shareButton(item) {
 
 // The five pieces for someone who only knows the film. The comic's ending stays shut until asked for.
 const STORY = [
-  ['secret-wars-4-second', 'A god on his throne', 'In the 2015 comic, every universe is dying. Doom saves what he can, builds Battleworld from the pieces and rules it as a god.'],
-  ['secret-wars-2-second', 'The mask in the storm', 'His first full appearance. Look for his mask in the clouds, above the Thors who police his world.', '50% 0%'],
-  ['panini-c34-brazil', 'His first card', 'It came out in 2020, five years after the comic.'],
-  ['flairium-ft-48', 'He beats Thanos', 'Thanos calls him a pretender and loses his skull and spine. This 2024 card shows it, painted by David Palumbo.', '50% 0%'],
-  ['secret-wars-9', 'The last fight', 'Reed Richards of the Fantastic Four comes to end his rule.', '50% 60%', 'Reed wins. He brings the universes back and heals Doom’s scarred face.'],
+  ['secret-wars-2-second', 'The end of everything', 'Every universe is dying. Doom saves what he can and builds a new world, Battleworld. Look for his mask in the storm.'],
+  ['secret-wars-3-coker', 'He takes a family', 'Susan Storm was married to Reed Richards of the Fantastic Four. Here she is Doom’s wife.'],
+  ['secret-wars-4-second', 'A god on his throne', 'He rules every land on Battleworld, and its people pray to him.'],
+  ['flairium-ft-48', 'He beats Thanos', 'Thanos calls him a pretender and loses his skull and spine.'],
+  ['secret-wars-9', 'The last fight', 'Reed Richards comes to end his rule.', 'Reed wins. He brings the universes back and heals Doom’s scarred face.'],
 ];
 function buildStory() {
   const pieces = STORY.map(([id]) => items.find((i) => i.id === id));
-  $('story').replaceChildren(...STORY.map(([, title, line, crop, ending], i) => {
+  $('story').replaceChildren(...STORY.map(([, title, line, ending], i) => {
     const frame = el('button', { type: 'button', className: 'frame', onclick: () => openViewer(pieces[i], pieces) }, photo(pieces[i].photos[0], true));
     frame.setAttribute('aria-label', `View ${pieces[i].name}`);
-    if (crop) frame.firstChild.style.objectPosition = crop;
-    return el('li', {}, frame, el('h3', { textContent: title }), el('p', { textContent: line }),
-      ending && el('details', { className: 'ending' }, el('summary', { textContent: 'How it ends (spoiler)' }), el('p', { textContent: ending })));
+    return el('li', {}, frame, el('h3', { textContent: title }), el('div', {}, el('p', { textContent: line }),
+      ending && el('details', { className: 'ending' }, el('summary', { textContent: 'How it ends (spoiler)' }), el('p', { textContent: ending }))));
   }));
   $('read-link').href = EBAY_SEARCH('Secret Wars Hickman Ribic TPB');
 }

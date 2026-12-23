@@ -53,7 +53,7 @@ The throne back behind that card is an inline drawing in `index.html`, sized fro
 
 ## For people who come from the film
 
-"Start here" shows five pieces with a line of story each (`STORY` in `app.js`). The comic's ending stays behind a spoiler button. "Read the story" is an eBay Partner Network search for the collected book.
+"Start here" shows five pieces, numbered in story order, with a line of story each (`STORY` in `app.js`). The comic's ending stays behind a spoiler button. "Read the story" is an eBay Partner Network search for the collected book.
 
 "Kneel before Doom" (`kneel.js`) turns a visitor's name into a picture of their own plaque, drawn in the browser. The name is never sent anywhere. The lands come from Battleworld, and the joke about each one is ours.
 
