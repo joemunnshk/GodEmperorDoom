@@ -205,12 +205,20 @@ void main() {
   })());
   for (const type of ['pointerenter', 'pointerdown', 'focus']) $('summon').addEventListener(type, () => { if (!casting && !matchMedia('(prefers-reduced-motion: reduce)').matches) prepare(); });
 
+  // Hovering lifts the frame a little. Hold it wherever it is for the whole cast, so the green stays on his eyes and hand.
+  function hold(still) {
+    const { style } = $('summon');
+    style.transform = still ? getComputedStyle($('summon')).transform : '';
+    style.transition = still ? 'none' : '';
+  }
+
   let casting = false;
   // `from` starts partway through, so the opening can hand over to a room that is already dark.
   async function cast(from = 0) {
     if (casting) return;
     casting = true;
     const layers = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : await prepare();
+    hold(true);
     const set = layers && measure();
     for (const l of layers || []) l.measure(set);
     entrance.style.setProperty('--cast-from', `${-from}s`);
@@ -223,6 +231,7 @@ void main() {
       if (t >= CAST) {
         for (const l of layers || []) l.clear();
         entrance.classList.remove('cast', 'cast-still');
+        hold(false);
         casting = false;
         return;
       }
