@@ -49,7 +49,7 @@ function photo(p, lazy) {
 // A landscape card hangs the right way up. This turns it on its side, to match the portrait cards.
 function rotateButton(item, frame) {
   const b = el('button', { type: 'button', className: 'rotate' });
-  b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 1.8v3h-3"/></svg>Rotate';
+  b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 1.8v3h-3"/></svg><span>Rotate</span>';
   b.setAttribute('aria-label', `Rotate ${item.name}`);
   b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => b.setAttribute('aria-pressed', String(frame.classList.toggle('turned'))));
