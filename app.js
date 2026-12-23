@@ -115,7 +115,7 @@ const STORY = [
   ['secret-wars-4-second', 'A god on his throne', 'In the 2015 comic, every universe is dying. Doom saves what he can, builds Battleworld from the pieces and rules it as a god.'],
   ['secret-wars-2-second', 'The mask in the storm', 'His first full appearance. Look for his mask in the clouds, above the Thors who police his world.', '50% 0%'],
   ['panini-c34-brazil', 'His first card', 'It came out in 2020, five years after the comic.'],
-  ['marvel-legends-2027', 'He beats Thanos', 'Thanos challenges him and loses his spine. This 2027 figure comes with it.', '50% 0%'],
+  ['flairium-ft-48', 'He beats Thanos', 'Thanos calls him a pretender and loses his skull and spine. This 2024 card shows it, painted by David Palumbo.', '50% 0%'],
   ['secret-wars-9', 'The last fight', 'Reed Richards of the Fantastic Four comes to end his rule.', '50% 60%', 'Reed wins. He brings the universes back and heals Doom’s scarred face.'],
 ];
 function buildStory() {
