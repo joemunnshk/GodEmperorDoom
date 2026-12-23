@@ -188,8 +188,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .left, .right { grid-row: 1; }
   .entrance .frame { grid-row: 2; grid-column: 1 / -1; width: var(--frame); justify-self: center; }
   .intro { font-size: 1rem; }
-  .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 1.5rem; }
-  .filters button { flex: none; }
+  .filters { gap: 0.25rem clamp(0.6rem, 3.6vw, 1.5rem); padding-inline: 0.75rem; }
   .row { grid-template-columns: minmax(0, 340px); }
   .work:last-child:nth-child(odd) { width: 100%; }
   .hang .frame.turned { scale: 0.727; }
