@@ -16,7 +16,7 @@
     ['the Valley of Doom', 'It is always high noon.'],
     ['the Sentinel Territories', 'The robots are watching.'],
   ];
-  const HOME = 'https://joemunnshk.github.io/GodEmperorDoom/';
+  const HOME = 'https://godemperordoom.co/';
   const $ = (id) => document.getElementById(id);
   const image = (src) => new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = src; });
   // The same name always gets the same land.
@@ -62,7 +62,7 @@
     flat();
     c.fillStyle = '#57526a'; c.font = '600 32px "Cormorant Garamond"';
     c.fillText('By order of God Emperor Doom', W / 2, 1290);
-    c.font = '600 27px "Cormorant Garamond"'; c.fillText('joemunnshk.github.io/GodEmperorDoom', W / 2, 1326);
+    c.font = '600 27px "Cormorant Garamond"'; c.fillText('godemperordoom.co', W / 2, 1326);
     return canvas;
   }
 

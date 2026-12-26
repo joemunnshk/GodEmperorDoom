@@ -1,7 +1,7 @@
 # GodEmperorDoom
 
 A catalogue of God Emperor Doom collectibles: the white-robed Doom from Marvel's Secret Wars (2015).
-Live at https://joemunnshk.github.io/GodEmperorDoom/
+Live at https://godemperordoom.co/
 
 Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch, so every push goes live.
 
