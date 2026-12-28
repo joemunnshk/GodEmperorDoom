@@ -1,7 +1,7 @@
 const CATEGORIES = [
+  ['cards', 'Cards'],
   ['stickers', 'Stickers'],
   ['comics', 'Comics/books'],
-  ['cards', 'Cards'],
   // Every figure: action figures, LEGO, statues, busts, vinyl and game miniatures.
   ['figures', 'Figures'],
   ['cosplay', 'Cosplay'],
@@ -255,7 +255,6 @@ function loadPlayer() {
           onError: reject,
           onStateChange: ({ data }) => {
             const on = data === YT.PlayerState.PLAYING || data === YT.PlayerState.BUFFERING;
-            $('music').classList.toggle('playing', on);
             $('music').textContent = on ? 'Stop music' : 'Play music';
           },
         },

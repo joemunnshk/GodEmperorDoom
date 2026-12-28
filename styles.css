@@ -65,7 +65,7 @@ h2, h3 { color: var(--ink); font-weight: 500; }
 .masthead a:hover, .hero-links a:last-child:hover { color: var(--gold-text); text-decoration: underline; }
 .hero {
   display: grid; grid-template-columns: 52% 45%; justify-content: space-between;
-  grid-template-rows: auto auto; align-content: center; min-height: 602px; padding: 4rem 0;
+  grid-template-rows: auto auto; align-content: center; min-height: clamp(602px, 100svh - 94px, 780px); padding: 4rem 0 5rem;
 }
 .hero h1 {
   align-self: end; text-align: center; font: 500 min(2.73vw, 35px)/1 var(--display);
@@ -103,15 +103,30 @@ h2, h3 { color: var(--ink); font-weight: 500; }
   .brand { font-size: min(3.85vw, 1.125rem); gap: 0.55rem; letter-spacing: 0.1em; }
   .brand svg { width: 29px; }
   .masthead button { background: none; border: none; padding: 0; font-size: 0.875rem; }
-  .hero { display: flex; flex-direction: column; text-align: center; padding: 2.1rem 0 2.75rem; }
+  .hero { display: flex; flex-direction: column; text-align: center; padding: 1.5rem 0 calc(5rem + env(safe-area-inset-bottom)); min-height: auto; }
   .hero h1 { align-self: center; font-size: min(5.38vw, 26px); }
   .hero .foil { font-size: min(25.9vw, 124px); }
-  .featured { margin-top: 1.3rem; width: min(95%, 400px); }
+  .featured { margin-top: 1.3rem; width: min(95%, max(240px, 36svh), 400px); }
   .entrance .frame { width: 65%; --rail: 8px; --mat: 8px; }
   .featured figcaption { font-size: 0.8125rem; letter-spacing: 0.03em; margin-top: 1.25rem; }
-  .intro { width: min(100%, 314px); margin: 1.875rem auto 0; font-size: 1.125rem; }
+  .intro { width: min(100%, 314px); margin: 1.25rem auto 0; font-size: 1.125rem; }
   .hero-links { flex-direction: column; margin-top: 1.3rem; font-size: 1.0625rem; }
   .hero-links .gold-button { width: 100%; padding: 0.94rem; }
+}
+@media (max-width: 480px) and (max-height: 750px) {
+  .hero { padding-top: 0.75rem; }
+  .hero h1 { font-size: 1rem; }
+  .hero .foil { font-size: 4.5rem; }
+  .featured { margin-top: 0.5rem; width: 100%; }
+  .orbit { width: clamp(165px, 100svh - 440px, 260px); margin: auto; }
+  .featured figcaption, .intro, .hero-links { margin-top: 0.75rem; }
+  .intro { font-size: 1rem; }
+  .hero-links .gold-button { padding: 0.75rem; }
+}
+@media (max-width: 480px) and (max-height: 600px) {
+  .masthead { min-height: 52px; }
+  .hero-links { gap: 0; }
+  .hero { padding-top: 0.375rem; }
 }
 .magic { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #magic-back { z-index: -2; }
@@ -276,9 +291,20 @@ html:has(dialog[open]) { overflow: hidden; }
 .screening .label { width: min(100%, 620px); }
 .screening .more { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .screening .disclosure { margin: 0 0 0.6rem; }
-.playback { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
-.music.playing { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 2; }
+html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.playback {
+  position: fixed; z-index: 2; right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom)); display: flex; gap: 0.6rem;
+  filter: drop-shadow(0 2px 5px #39280924);
+}
 .music { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #c48a28; border-radius: 2px; background: var(--paper); color: var(--ink); font: 500 0.95rem var(--sans); cursor: pointer; transition: color var(--ease), border-color var(--ease); }
+@media (max-width: 860px) {
+  .playback {
+    inset: auto 0 0; justify-content: center; padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom));
+    background: #fffcf7; border-top: 1px solid #c29954;
+  }
+  .music { padding-inline: 0.85rem; }
+}
 .music:hover { color: var(--gold-text); border-color: var(--gold-text); }
 
 /* Typing "doom": the lights go out and the name lands a letter at a time. */
