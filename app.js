@@ -24,7 +24,7 @@ const el = (tag, props = {}, ...children) => {
 };
 
 let items = [];
-let category = 'all';
+let category = 'cards';
 if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
 let shown = [];
