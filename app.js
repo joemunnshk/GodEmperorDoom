@@ -1,7 +1,7 @@
 const CATEGORIES = [
-  ['cards', 'Cards'],
   ['stickers', 'Stickers'],
   ['comics', 'Comics/books'],
+  ['cards', 'Cards'],
   // Every figure: action figures, LEGO, statues, busts, vinyl and game miniatures.
   ['figures', 'Figures'],
   ['cosplay', 'Cosplay'],
@@ -24,9 +24,7 @@ const el = (tag, props = {}, ...children) => {
 };
 
 let items = [];
-// Every visit and every refresh opens on Cards. The category is never kept in the address, or a phone's
-// open tab would keep coming back to the last one used.
-let category = 'cards';
+let category = 'all';
 if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
 let shown = [];
@@ -174,6 +172,7 @@ function render() {
 }
 
 function buildFilters() {
+  $('piece-count').textContent = items.length + ' ';
   const countOf = (key) => items.filter((i) => inCategory(i, key)).length;
   if (!countOf(category)) category = 'all';
   // Empty categories stay out of the list until something is added to them.
@@ -256,6 +255,7 @@ function loadPlayer() {
           onError: reject,
           onStateChange: ({ data }) => {
             const on = data === YT.PlayerState.PLAYING || data === YT.PlayerState.BUFFERING;
+            $('music').classList.toggle('playing', on);
             $('music').textContent = on ? 'Stop music' : 'Play music';
           },
         },
@@ -369,7 +369,15 @@ $('replay').addEventListener('click', () => {
 // Always ask for the newest list, so an update never shows half old and half new.
 fetch('data/items.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(`items.json: ${r.status}`); return r.json(); })
-  .then((data) => { items = data; buildFilters(); render(); buildStory(); openFromHash(); })
+  .then((data) => {
+    items = data;
+    buildFilters();
+    render();
+    buildStory();
+    // The story moves down when the gallery fills in above it.
+    if (location.hash === '#start') $('start').scrollIntoView();
+    else openFromHash();
+  })
   .catch((err) => {
     console.error(err);
     $('walls').replaceChildren(el('p', { className: 'empty', textContent: 'The collection did not load. Refresh the page to try again.' }));
